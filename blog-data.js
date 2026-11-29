@@ -29,7 +29,7 @@ const BLOG_ARTICLES = [
   },
   {
     id: "online-games-for-free",
-    customUrl: "online-games-for-free.html",
+    customUrl: "online-games-for-free",
     gameSlug: "dont-trust-the-floor",
     title: "Online Games for Free: 5 Best Sites to Play Free Online Games (2026)",
     category: "FEATURED GUIDE",
@@ -1256,7 +1256,7 @@ const BLOG_ARTICLES = [
   },
   {
     id: "free-browser-games-like-minecraft",
-    customUrl: "free-browser-games-like-minecraft.html",
+    customUrl: "free-browser-games-like-minecraft",
     gameSlug: "terravox-3d-sandbox",
     title: "10 Free Browser Games Like Minecraft You Can Play With No Download (2026)",
     category: "SANDBOX GUIDE",

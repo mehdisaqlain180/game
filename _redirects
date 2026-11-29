@@ -1,7 +1,7 @@
-# Cloudflare Pages Redirects / Rewrites for Gravity Games
-# Maps clean URLs and internal game assets to their respective paths with 200 rewrite status
-
-/online-games-for-free /online-games-for-free.html 200
+# Cloudflare Pages / Workers Asset Rewrites for Gravity Games
+# Maps root /assets/* paths referenced by bundled games to their subfolders with 200 rewrite status
+# Note: Extensionless HTML pages (/games-online-free, /online-games-for-free, /free-browser-games-like-minecraft)
+# are served natively by Cloudflare Pretty URLs without _redirects rules (adding .html 200 rewrites causes ERR_TOO_MANY_REDIRECTS).
 
 /assets/index-D9VmC681.js /Don't-Trust-The-Floor/assets/index-D9VmC681.js 200
 
@@ -43,6 +43,3 @@
 
 /assets/index-BoJum0Y1.js /carrom-club/assets/index-BoJum0Y1.js 200
 /assets/index-DT_70iej.css /carrom-club/assets/index-DT_70iej.css 200
-
-/games-online-free /games-online-free.html 200
-/free-browser-games-like-minecraft /free-browser-games-like-minecraft.html 200

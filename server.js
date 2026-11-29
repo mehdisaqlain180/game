@@ -627,8 +627,9 @@ function buildGenreHtml(rawGenreSlug) {
         <h3 class="footer-col-title">Guides &amp; Info</h3>
         <ul class="footer-nav-list">
           <li><a href="/blog.html" class="footer-nav-link">Gaming Blog &amp; Guides</a></li>
-          <li><a href="/online-games-for-free.html" class="footer-nav-link">Online Games for Free</a></li>
-          <li><a href="/free-browser-games-like-minecraft.html" class="footer-nav-link">Games Like Minecraft</a></li>
+          <li><a href="/games-online-free" class="footer-nav-link">Games Online Free 2026</a></li>
+          <li><a href="/online-games-for-free" class="footer-nav-link">Online Games for Free</a></li>
+          <li><a href="/free-browser-games-like-minecraft" class="footer-nav-link">Games Like Minecraft</a></li>
           <li><a href="/about.html" class="footer-nav-link">About Gravity Games</a></li>
           <li><a href="/contact.html" class="footer-nav-link">Developer Contact</a></li>
         </ul>
@@ -967,8 +968,9 @@ function buildTagHtml(rawTagSlug) {
         <h3 class="footer-col-title">Guides &amp; Info</h3>
         <ul class="footer-nav-list">
           <li><a href="/blog.html" class="footer-nav-link">Gaming Blog &amp; Guides</a></li>
-          <li><a href="/online-games-for-free.html" class="footer-nav-link">Online Games for Free</a></li>
-          <li><a href="/free-browser-games-like-minecraft.html" class="footer-nav-link">Games Like Minecraft</a></li>
+          <li><a href="/games-online-free" class="footer-nav-link">Games Online Free 2026</a></li>
+          <li><a href="/online-games-for-free" class="footer-nav-link">Online Games for Free</a></li>
+          <li><a href="/free-browser-games-like-minecraft" class="footer-nav-link">Games Like Minecraft</a></li>
           <li><a href="/about.html" class="footer-nav-link">About Gravity Games</a></li>
           <li><a href="/contact.html" class="footer-nav-link">Developer Contact</a></li>
         </ul>
