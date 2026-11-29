@@ -515,7 +515,7 @@ function buildGenreHtml(rawGenreSlug) {
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="Search all 17 games..." autocomplete="off" aria-label="Search games">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search all ${GAMES_DATA.length} games..." autocomplete="off" aria-label="Search games">
         <span class="search-shortcut" aria-hidden="true">/</span>
       </div>
     </div>
@@ -562,7 +562,7 @@ function buildGenreHtml(rawGenreSlug) {
 
       <div class="genre-switcher-strip">
         <nav class="genre-switcher-links" aria-label="Browse genres">
-          <a href="/index.html" class="filter-pill">All 17 Games</a>
+          <a href="/index.html" class="filter-pill">All ${GAMES_DATA.length} Games</a>
           ${switcherHtml}
         </nav>
 
@@ -855,7 +855,7 @@ function buildTagHtml(rawTagSlug) {
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="Search all 17 games..." autocomplete="off" aria-label="Search games">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search all ${GAMES_DATA.length} games..." autocomplete="off" aria-label="Search games">
         <span class="search-shortcut" aria-hidden="true">/</span>
       </div>
     </div>
@@ -902,7 +902,7 @@ function buildTagHtml(rawTagSlug) {
 
       <div class="genre-switcher-strip">
         <nav class="genre-switcher-links" aria-label="Browse tags">
-          <a href="/index.html" class="filter-pill">All 17 Games</a>
+          <a href="/index.html" class="filter-pill">All ${GAMES_DATA.length} Games</a>
           ${switcherHtml}
         </nav>
 
@@ -1054,7 +1054,9 @@ const ASSET_REWRITES = {
   '/assets/index-BOB8fjTq.css': '/trust-issues/assets/index-BOB8fjTq.css',
   '/assets/index-DbnShG_P.js': '/trust-issues/assets/index-DbnShG_P.js',
   '/assets/index-A_vNoe2W.js': '/vector-flip/assets/index-A_vNoe2W.js',
-  '/assets/index-B7YF1nYG.css': '/vector-flip/assets/index-B7YF1nYG.css'
+  '/assets/index-B7YF1nYG.css': '/vector-flip/assets/index-B7YF1nYG.css',
+  '/assets/index-BoJum0Y1.js': '/carrom-club/assets/index-BoJum0Y1.js',
+  '/assets/index-DT_70iej.css': '/carrom-club/assets/index-DT_70iej.css'
 };
 
 app.use((req, res, next) => {

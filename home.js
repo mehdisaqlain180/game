@@ -430,7 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const actionGames = all.filter(g => g.category === "Action" || g.tags.includes("Action"));
     if (actionGrid) {
-      actionGrid.innerHTML = actionGames.slice(0, 8).map(createCoverCardHTML).join("");
+      actionGrid.innerHTML = actionGames.map(createCoverCardHTML).join("");
     }
 
     const arcadeGames = all.filter(g => g.category === "Arcade" || g.category === "Skill" || g.tags.includes("3D"));
@@ -551,6 +551,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSortButtonsUI();
 
     if (categoryOrType === "all" && !cleanSearch && activeSort === "featured") {
+      if (heroBentoGrid) heroBentoGrid.classList.remove("hidden");
       defaultHomeContent.classList.remove("hidden");
       filteredSection.classList.add("hidden");
       filterBanner.classList.add("hidden");
@@ -580,6 +581,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const personalRatings = window.AppState ? AppState.getAllRatings() : {};
     games = GamesRegistry.sortGames(games, activeSort, personalRatings);
 
+    if (heroBentoGrid) heroBentoGrid.classList.add("hidden");
     defaultHomeContent.classList.add("hidden");
     filteredSection.classList.remove("hidden");
     filterBanner.classList.remove("hidden");

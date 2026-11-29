@@ -468,6 +468,247 @@ const GAMES_DATA = [
       banner: "Neon-Grid-Tic-Tac-Toe/banner.jpg",
       cover: "Neon-Grid-Tic-Tac-Toe/cover.jpg"
     }
+  },
+  {
+    slug: "8-ball-pool",
+    folder: "8-ball-pool",
+    title: "8 Ball Pool",
+    tagline: "Sub-stepped 2D billiards physics with cue spin, WPA rules, and AI opponents.",
+    category: "Skill",
+    badge: "Billiards",
+    featured: false,
+    trending: true,
+    rating: 4.8,
+    plays: "164K",
+    dailyMission: "Sink your entire suit and clear the 8-ball cleanly against Tournament Pro AI.",
+    tags: ["Skill", "Arcade", "Physics", "Casual", "Classic", "AI"],
+    description: "8 Ball Pool brings authentic parlor billiards straight to your browser with a custom sub-stepped 2D rigid-body physics engine, cue-ball spin control, and official WPA 8-Ball rules. Step up to the felt for a crisp break shot, claim stripes or solids on an open table, and line up bank shots, cuts, and precision safeties using the live trajectory guide.\n\nUnlike simplified arcade pool clones, every collision reacts to ball spin, rail restitution, and cue power. Tap or drag the Cue Spin indicator to apply top-spin follow, draw-back stop shots, or subtle side English that shapes your cue ball's next position around clustered balls. Before taking a shot, switch seamlessly between Club Player and Tournament Pro AI difficulty tiers or toggle between Green, Slate, and Royal table felt themes right from the match menu.\n\nControls feel natural on both mouse and touchscreens: drag or move along the table to aim your cue stick, adjust the power meter smoothly backward, and release to strike—or toggle Aim Boost when lining up tight long-rail cuts. Web Audio acoustic synthesis adds satisfying wooden cue clacks, cushion thuds, and pocket drops without needing any external audio downloads.\n\nWhether you are practicing cue-ball positioning on a quick five-minute break or grinding out clean break-and-run victories against the AI, 8 Ball Pool runs at silky frame rates on phones, laptops, and Chromebooks. Expand into Theater or Fullscreen mode for sharp sightlines across every pocket angle with zero sign-ups or installations required.",
+    controls: {
+      aim: "Move pointer or drag on the table to aim cue direction",
+      shoot: "Pull back the Power slider or drag cue backward and release to strike",
+      spin: "Use the Cue Spin pad to add top-spin, backspin, or side English",
+      mobile: "Touch and drag to aim, pull power meter to shoot"
+    },
+    paths: {
+      game: "8-ball-pool/index.html",
+      icon: "8-ball-pool/icon.jpg",
+      banner: "8-ball-pool/cover.jpg",
+      cover: "8-ball-pool/banner.jpg"
+    }
+  },
+  {
+    slug: "2048-neon-arcade",
+    folder: "2048-neon-arcade",
+    title: "2048 Neon Arcade",
+    tagline: "Sleek cyberpunk 4x4 sliding number puzzle with Undo charges & Endless Mode.",
+    category: "Puzzle",
+    badge: "Classic",
+    featured: false,
+    trending: false,
+    rating: 4.8,
+    plays: "148K",
+    dailyMission: "Build a 512 tile or higher while keeping your largest value locked in a corner.",
+    tags: ["Puzzle", "Casual", "Neon", "Classic", "Logic", "High Score"],
+    description: "2048 Neon Arcade sharpens the iconic 4x4 sliding number puzzle with glowing cyber-grid tiles, silky CSS transitions, local high-score tracking, and strategic Undo charges. Slide matching powers of two together—2, 4, 8, 16, all the way up to 2048 and beyond—while managing board space so a single stray spawn never locks up your grid.\n\nEvery swipe or key press shifts the entire board in one direction and merges colliding twins into their doubled value, while dropping a fresh 2 or 4 tile into an open slot. Reaching the coveted 2048 tile doesn't end the run either—hit Keep Going to enter Endless Mode and push toward 4096, 8192, and massive personal-best scores. Each match gives you 3 tactical Undo steps (press Z or tap Undo) to recover from an accidental swipe.\n\nOn desktop, glide smoothly using Arrow keys or W, A, S, D, and tap Z whenever you need to step back a turn. On smartphones and tablets, crisp directional swipes anywhere across the grid make one-handed sessions effortless. Veteran 2048 players swear by anchoring their highest tile inside a single corner and building descending chains along one edge so large numbers merge cleanly in cascades.\n\nZero downloads, instant restarts, and clean neon contrast make 2048 Neon Arcade ideal for quick mental warmups between classes or focused high-score marathons on any laptop, Chromebook, or mobile browser with zero sign-ins required.",
+    controls: {
+      move: "Arrow Keys or W, A, S, D to Slide Tiles",
+      undo: "Z or Undo Button to step back (up to 3 per match)",
+      mobile: "Swipe Up, Down, Left, or Right anywhere on board"
+    },
+    paths: {
+      game: "2048-neon-arcade/index.html",
+      icon: "2048-neon-arcade/icon.jpg",
+      banner: "2048-neon-arcade/cover.jpg",
+      cover: "2048-neon-arcade/banner.jpg"
+    }
+  },
+  {
+    slug: "carrom-club",
+    folder: "carrom-club",
+    title: "Carrom Club",
+    tagline: "Classic 2D tabletop striker board game with Red Queen rules, AI & 1v1 pass-and-play.",
+    category: "Puzzle",
+    badge: "Board",
+    featured: false,
+    trending: true,
+    rating: 4.8,
+    plays: "129K",
+    dailyMission: "Pocket and cover the 30-point Red Queen in a full Carrom match.",
+    tags: ["Puzzle", "Board", "Physics", "2-Player", "Multiplayer", "Classic"],
+    description: "Carrom Club brings the beloved South Asian tabletop strike-and-pocket classic into your browser with crisp rigid-body disc physics, warm handcrafted wood acoustics, smart AI opponents, and local 1v1 pass-and-play. Following authentic single-color rules, Player 1 races to clear all 9 White pieces while Player 2 or the AI targets Black pieces across four corner pockets.\n\nEvery shot begins on your baseline: slide the striker position bar or tap along your line to find clean angles, then pull backward from the striker to calibrate direction and shot power before releasing. Sinking one of your assigned coins earns an immediate bonus turn—allowing skilled players to chain multi-coin clears in a single visit. Pocket the prized Red Queen worth 30 bonus points, then make sure to cover it by sinking one of your own pieces on the same or immediate next shot, or the Queen returns to the center circle.\n\nPrecision discipline matters just as much as power. Accidentally pocketing the heavy striker commits a foul that ends your turn and returns one of your pocketed pieces back to the center, so watch rebounds carefully around tight corner jaws. Toggle effortlessly between Solo vs. AI and 1v1 Pass & Play to share a single phone, tablet, or laptop with a friend.\n\nWith instant browser loading, synthesized wooden disc clacks, and tactile drag-back aiming tuned for both touchscreens and mice, Carrom Club delivers cozy tabletop competition anywhere with zero installations or accounts.",
+    controls: {
+      position: "Drag the baseline slider or tap baseline to place striker",
+      shoot: "Drag backward from striker to aim & set power, then release",
+      mode: "Toggle between Solo vs AI and 1v1 Pass-and-Play",
+      mobile: "Touch slider to align, drag back and release to strike"
+    },
+    paths: {
+      game: "carrom-club/index.html",
+      icon: "carrom-club/icon.jpg",
+      banner: "carrom-club/cover.jpg",
+      cover: "carrom-club/banner.jpg"
+    }
+  },
+  {
+    slug: "fruit-merger",
+    folder: "fruit-merger",
+    title: "Fruit Merger",
+    tagline: "Drop, stack, and merge 11 glossy fruit tiers inside a neon physics jar.",
+    category: "Puzzle",
+    badge: "Merge",
+    featured: false,
+    trending: true,
+    rating: 4.9,
+    plays: "172K",
+    dailyMission: "Chain a multi-tier combo and fuse two melons toward a Watermelon Supernova.",
+    tags: ["Puzzle", "Casual", "Physics", "Arcade", "High Score", "Neon"],
+    description: "Fruit Merger is a hyper-satisfying Suika-style physics drop puzzle set inside a glowing dark-neon glass jar where 11 glossy fruit tiers evolve from tiny Cherries into massive Watermelons. Aim your drop lane above the jar, release each piece cleanly onto the stack, and watch matching fruits collide, pop with juicy neon feedback, and fuse into the next tier up the Evolution Ring.\n\nSmart spatial stacking makes all the difference as the jar fills up. Rather than dropping pieces blindly into the middle, experienced players sort heavier fruits along one side and nest smaller cherries, strawberries, and grapes where they can trigger rolling chain combos when a larger neighbor merges. Reach Tier 11 and collide two full Watermelons to detonate a dazzling +1000 Supernova burst that clears massive room for higher-score survival.\n\nWhen gravity packs the jar dangerously close to the top overflow line, two built-in match power-ups—Shake Jar and Pop Smallest—give you clutch rescue tools to settle awkward gaps or clear blocking Tier 1–2 pieces. Play smoothly with mouse movement and clicks, A/D or Arrow keys plus Spacebar on desktop, or touch-drag and release directly over the jar on phones and tablets.\n\nWith instant zero-download browser startup, crisp 60fps physics bouncing, and addictive 'one more drop' combo chasing, Fruit Merger is built for quick breaks and endless high-score runs anytime on mobile or desktop.",
+    controls: {
+      aim: "Move mouse, drag finger, or press A / D / Left / Right Arrows",
+      drop: "Left Click, release touch, or press Spacebar / Down Arrow to drop",
+      powerups: "Click Shake Jar or Pop 1-2 buttons for emergency rescues",
+      mobile: "Drag across jar to line up drop, release to drop fruit"
+    },
+    paths: {
+      game: "fruit-merger/index.html",
+      icon: "fruit-merger/icon.jpg",
+      banner: "fruit-merger/cover.jpg",
+      cover: "fruit-merger/banner.jpg"
+    }
+  },
+  {
+    slug: "hexorb-arcade",
+    folder: "hexorb-arcade",
+    title: "HexOrb Arcade",
+    tagline: "Dark-neon hexagonal bubble shooter with ricochet laser aiming & 24 puzzle stages.",
+    category: "Arcade",
+    badge: "24 Stages",
+    featured: false,
+    trending: false,
+    rating: 4.7,
+    plays: "94K",
+    dailyMission: "Trigger a ceiling-cut avalanche and charge a Streak Power Orb.",
+    tags: ["Arcade", "Puzzle", "Neon", "Physics", "Shooter", "High Score"],
+    description: "HexOrb Arcade elevates classic hexagonal bubble-shooter mechanics with razor-sharp ricochet laser aiming, glowing cyber aesthetics, avalanche bonus bins, and two complete ways to play: Endless Arcade and 24 handcrafted Puzzle Stages. Line up crisp bank shots off the side neon rails to connect three or more matching glowing orbs and watch detached clusters cascade down into multiplier bins at the base.\n\nEvery consecutive clearing shot charges your 0/5 Streak meter—filling the gauge unlocks devastating Streak Power Orbs capable of blasting away dense barriers or rescuing trapped Star Cores in tight puzzle stages. You can also swap your loaded orb with the queued preview at any instant by pressing Spacebar, Right-Clicking, or tapping Swap Orb so tricky color clusters never trap your board.\n\nIn Endless Arcade mode, rows steadily descend to test speed and bank-shot accuracy under pressure; in Puzzle Stages mode, every move counts as you carefully clear boards or free Star Cores within strict shot budgets. Aim with your mouse cursor or touch drag on mobile, bounce shots cleanly off side walls using the dotted laser sight, and release or click to fire.\n\nSwitch into Theater or Fullscreen view on desktop or mobile for generous bank-shot angles across all hex rows, and enjoy crisp Web Audio arcade chimes with zero installs or sign-ins.",
+    controls: {
+      aim: "Move mouse or drag finger to aim ricochet laser sight",
+      shoot: "Click or release touch to launch orb",
+      swap: "Spacebar, Right-Click, or Swap button to switch queued orb",
+      mobile: "Touch and drag to aim, lift finger to shoot"
+    },
+    paths: {
+      game: "hexorb-arcade/index.html",
+      icon: "hexorb-arcade/icon.jpg",
+      banner: "hexorb-arcade/cover.jpg",
+      cover: "hexorb-arcade/banner.jpg"
+    }
+  },
+  {
+    slug: "ludo",
+    folder: "ludo",
+    title: "Ludo Arcade",
+    tagline: "Classic 2-to-4 player strategy board game with 3D tumbling dice & smart AI bots.",
+    category: "Puzzle",
+    badge: "4-Player",
+    featured: false,
+    trending: false,
+    rating: 4.7,
+    plays: "136K",
+    dailyMission: "Bring all 4 tokens safely home while capturing an opponent token on the track.",
+    tags: ["Puzzle", "Board", "Strategy", "Multiplayer", "2-Player", "Classic"],
+    description: "Ludo Arcade brings the timeless cross-and-circle family board game to your browser with tactile 3D tumbling dice animations, configurable 2, 3, or 4 player seats, smart AI bots, and synthesized Web Audio feedback. Before rolling, customize any seat between Human and Smart AI Bot—letting you challenge clever solo opponents or pass one phone or laptop around with friends.\n\nRoll a 6 to deploy a token out of your home yard onto the main circuit, earn bonus rolls on 6s or captures, and race all four colored tokens clockwise into your safe home stretch before anyone else completes their quartet. Safe star squares shield your tokens from attacks, while landing squarely on an exposed rival token sends them straight back to their yard and rewards you with momentum.\n\nEvery match also balances tactical risk with Lucky Re-Roll and Pass controls when rolls tighten near the finish column. Instead of blindly rushing a single runner while leaving three tokens trapped at home, experienced players spread two or three tokens across safe stars so every dice roll offers a productive move—whether advancing toward home or setting up a capture ambush.\n\nResponsive click and touch selection highlights every legal token automatically so rounds stay fast and clear on smartphones, tablets, Chromebooks, and desktops with zero downloads or sign-ups required.",
+    controls: {
+      roll: "Click or tap the 3D dice (or press Spacebar) to roll",
+      move: "Click or tap any highlighted legal token to advance",
+      setup: "Configure 2, 3, or 4 players with Human or AI Bot seats",
+      mobile: "Tap dice to roll, tap glowing token to move"
+    },
+    paths: {
+      game: "ludo/index.html",
+      icon: "ludo/icon.jpg",
+      banner: "ludo/cover.jpg",
+      cover: "ludo/banner.jpg"
+    }
+  },
+  {
+    slug: "water-color-sort",
+    folder: "Water-Color-Sort",
+    title: "Water Color Sort",
+    tagline: "Relaxing liquid color-sorting brain teaser with Undo & Extra Tube boosts.",
+    category: "Puzzle",
+    badge: "Brain",
+    featured: false,
+    trending: false,
+    rating: 4.7,
+    plays: "118K",
+    dailyMission: "Solve 3 consecutive liquid sorting levels without running out of space.",
+    tags: ["Puzzle", "Casual", "Strategy", "Minimalist", "Logic", "Relaxing"],
+    description: "Water Color Sort is a soothing, crisp liquid-sorting logic puzzle where your goal is to organize swirling mixed test tubes until every vial holds a single pure color. Tap one tube to lift its top layer and tap a second tube to pour—matching colors stack together smoothly as long as the destination vial has open capacity.\n\nWhat starts as an effortless two-color warmup quickly deepens into satisfying spatial planning as multi-layered palettes fill more tubes. Because you can only pour a color onto an identical top layer or into an empty test tube, rushing pours into empty vials can trap buried layers underneath. Think two or three pours ahead, keep an empty buffer tube open whenever possible, and consolidate common surface colors first to uncover hidden layers.\n\nIf a sequence hits a dead end, every stage offers up to 5 Undo steps, an instant Restart button to replay the exact layout fresh, and an Extra Tube boost whenever you need an emergency spare vial to untangle a tricky board. Smooth pouring animations and gentle liquid sound effects (with a one-tap Sound toggle) make it easy to unwind anytime.\n\nDesigned specifically for effortless one-tap play across mobile portrait screens, tablets, and desktop mice, Water Color Sort launches instantaneously in HTML5 with zero timers, zero downloads, and endless levels to clear.",
+    controls: {
+      pour: "Click or tap source tube, then click/tap destination tube to pour",
+      undo: "Use Undo (up to 5 moves) or Extra Tube (+1 vial) on toolbar",
+      restart: "Tap Restart anytime to reset current level",
+      mobile: "Single-tap tube selection and pouring"
+    },
+    paths: {
+      game: "Water-Color-Sort/index.html",
+      icon: "Water-Color-Sort/icon.jpg",
+      banner: "Water-Color-Sort/banner.jpg",
+      cover: "Water-Color-Sort/cover.jpg"
+    }
+  },
+  {
+    slug: "terrashift-io",
+    folder: "terrashift.io",
+    title: "TerraShift.io",
+    tagline: "Fast-paced neon territory-capture arena with flood-fill loops & trail cuts.",
+    category: "Arcade",
+    badge: "Arena",
+    featured: false,
+    trending: true,
+    rating: 4.8,
+    plays: "141K",
+    dailyMission: "Expand past 25% grid territory and sever 3 rival pilot trails.",
+    tags: ["Arcade", "Action", "Neon", "Runner", "High Score", "Territory"],
+    description: "TerraShift.io drops you onto a glowing neon conquest grid where greed and timing collide in real-time territory battles. Starting from a small home bastion, you venture outward leaving an exposed glowing trail behind your craft—loop smoothly back inside your claimed zone to trigger an instant flood-fill capture that absorbs all enclosed space into your territory.\n\nEvery excursion outside safety carries high-stakes tension. While your trail remains open, any rival pilot slicing across your line eliminates you on the spot—yet you hold the exact same lethal weapon against every opponent on the arena floor. Watch the live Leaderboard and Territory % meter, cut across greedy rivals' overextended trails for quick eliminations, and bank modest loops consistently instead of risking giant loops while threats lurk nearby.\n\nBefore launching, customize your Pilot Name and unlockable neon skins, then steer crisply with W, A, S, D or Arrow Keys on desktop—or drag and swipe smoothly anywhere on mobile touchscreens. Pressing P pauses the action whenever you need a breather, and synthesized Web Audio sound effects make every flood-fill capture and rival elimination pop.\n\nSwitch into Fullscreen mode for full-grid peripheral awareness so no rival creeps up on your exposed tail, and enjoy instant 60fps HTML5 arena competition with zero downloads or logins.",
+    controls: {
+      move: "W, A, S, D or Arrow Keys to steer across the grid",
+      pause: "P to Pause / Resume match",
+      mobile: "Drag or swipe anywhere on screen to steer craft"
+    },
+    paths: {
+      game: "terrashift.io/index.html",
+      icon: "terrashift.io/icon.jpg",
+      banner: "terrashift.io/cover.jpg",
+      cover: "terrashift.io/banner.jpg"
+    }
+  },
+  {
+    slug: "neon-dojo-slicer",
+    folder: "neon-dojo-slicer",
+    title: "Neon Dojo Slicer",
+    tagline: "High-speed cyber blade fruit slicer with Classic, Zen & Arcade modes plus unlockable blades.",
+    category: "Action",
+    badge: "Combo",
+    featured: false,
+    trending: true,
+    rating: 4.8,
+    plays: "152K",
+    dailyMission: "Chain a 4+ fruit combo swipe and unlock a new neon blade style.",
+    tags: ["Action", "Skill", "Arcade", "Neon", "High Score", "Reflex"],
+    description: "Neon Dojo Slicer brings razor-sharp cybernetic fruit slicing to your browser with silky swipe physics, multi-fruit combo bonuses, power-up bananas, and unlockable neon blade styles. Drag your cursor or swipe your finger across airborne glowing fruit arcs to cleave them cleanly in half—and aim to slice 3 or more targets in a single continuous stroke to trigger massive combo multipliers.\n\nThree distinct dojo modes match whatever pace you crave. Classic Mode gives you 3 lives where every dropped fruit costs a heart and a single bomb ends your run immediately. Zen Mode strips away bombs and misses for 90 seconds of pure rhythmic combo flow. Arcade Mode dials up 60-second high-speed chaos packed with Freeze, Frenzy, and 2X Score bananas while bombs deduct 10 points instead of ending the clock.\n\nAs your total sliced fruit count and personal best climb, you unlock flashy new trails—progressing from Neon Lime to Cyber Violet and Crimson Flame right inside the dojo menu, where you can even test-swipe blades across the background before starting. Crisp synthesized katana whooshes and splash bursts keep every streak tactile.\n\nTailored natively for fluid finger swipes on smartphones and crisp mouse drags on desktop or Chromebooks, Neon Dojo Slicer launches in seconds with zero downloads and instant retries.",
+    controls: {
+      slice: "Click and drag mouse across airborne fruit to slice",
+      combos: "Chain 3+ fruits in a single swipe for combo bonus points",
+      pause: "Pause button or Spacebar to pause mid-run",
+      mobile: "Swipe finger rapidly across screen to slice & chain combos"
+    },
+    paths: {
+      game: "neon-dojo-slicer/index.html",
+      icon: "neon-dojo-slicer/icon.jpg",
+      banner: "neon-dojo-slicer/cover.jpg",
+      cover: "neon-dojo-slicer/banner.jpg"
+    }
   }
 ];
 
@@ -477,8 +718,8 @@ const GENRE_METADATA = [
     name: "Action",
     headline: "Free Browser Action & Rage Platformer Games",
     seoTitle: "Free Action Browser Games — Instant Play | Gravity Games",
-    metaDescription: "Play 7 free HTML5 action and rage platformer games online with instant touch controls, physics shooters, and zero downloads on Gravity Games.",
-    intro: "Test your reflexes across deceptive rage platformers, stealth infiltration missions, 3D reflex tunnels, and ricochet physics shooters built for zero-lag play.",
+    metaDescription: "Play 8 free HTML5 action and rage platformer games online with instant touch controls, fruit slicing, physics shooters, and zero downloads on Gravity Games.",
+    intro: "Test your reflexes across deceptive rage platformers, cyber fruit slicing, stealth infiltration missions, 3D reflex tunnels, and ricochet physics shooters built for zero-lag play.",
     ogImage: "Don't-Trust-The-Floor/cover.jpg",
     faqs: [
       {
@@ -500,8 +741,8 @@ const GENRE_METADATA = [
     name: "Arcade",
     headline: "Free Browser Arcade, Physics & 3D Sandbox Games",
     seoTitle: "Free Arcade Browser Games — 3D & Physics | Gravity Games",
-    metaDescription: "Play fast HTML5 arcade games, WebGL 3D voxel worlds, gravity runners, and grapple physics challenges directly in your browser with no downloads.",
-    intro: "Chase high scores through neon wave caverns, multi-axis gravity runners, pendulum grapple stages, and procedural 3D voxel sandboxes.",
+    metaDescription: "Play fast HTML5 arcade games, territory arenas, bubble shooters, WebGL 3D voxel worlds, gravity runners, and grapple physics challenges directly in your browser.",
+    intro: "Chase high scores through neon wave caverns, territory-capture grids, hex bubble arenas, multi-axis gravity runners, and procedural 3D voxel sandboxes.",
     ogImage: "Neon-Wave-Legends/cover.jpg",
     faqs: [
       {
@@ -523,8 +764,8 @@ const GENRE_METADATA = [
     name: "Puzzle",
     headline: "Free Browser Puzzle, Chess & Strategy Board Games",
     seoTitle: "Free Puzzle & Chess Browser Games | Gravity Games",
-    metaDescription: "Play free HTML5 puzzle and strategy games including full FIDE chess, Connect Four with Alpha-Beta AI, and Infinite Tic-Tac-Toe right in your browser.",
-    intro: "Sharpen your tactical foresight against tuned Alpha-Beta chess and Connect Four engines or challenge a friend in local pass-and-play modes.",
+    metaDescription: "Play free HTML5 puzzle, board, and merge games including 2048 Neon, Fruit Merger, Carrom Club, Ludo, Water Color Sort, FIDE Chess, and Connect Four.",
+    intro: "Sharpen your tactical foresight across FIDE chess, Carrom, Ludo, 2048, Fruit Merger, Water Color Sort, and Connect Four with smart AI and local modes.",
     ogImage: "Obsidian-Chess/cover.jpg",
     faqs: [
       {
@@ -546,8 +787,8 @@ const GENRE_METADATA = [
     name: "Skill",
     headline: "Free Browser Skill & One-Button Precision Games",
     seoTitle: "Free Skill & Precision Browser Games | Gravity Games",
-    metaDescription: "Master frame-perfect one-button platformers and psychological 3D illusion runners online for free with instant browser controls on mobile and PC.",
-    intro: "Built for pure timing and spatial awareness, these precision skill challenges strip away clutter so every jump, frequency shift, and reaction counts.",
+    metaDescription: "Master 8 Ball Pool cue physics, frame-perfect one-button platformers, and psychological 3D illusion runners online for free on mobile and PC.",
+    intro: "Built for pure timing, cue precision, and spatial awareness, these skill challenges reward clean execution from the very first tap.",
     ogImage: "One-Button-Hell/cover.jpg",
     faqs: [
       {

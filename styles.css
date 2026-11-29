@@ -387,6 +387,8 @@ img {
   .site-header {
     position: static;
     height: auto;
+    width: 100%;
+    max-width: 100%;
     flex-wrap: wrap;
     padding: 8px 12px;
     gap: 8px;
@@ -428,6 +430,9 @@ img {
   flex-direction: column;
   flex: 1;
   position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .main-viewport {
@@ -442,6 +447,12 @@ img {
   gap: 32px;
 }
 
+#defaultHomeContent {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 768px) {
   .main-viewport {
     padding: 12px 14px 24px !important;
@@ -454,6 +465,9 @@ img {
   body.player-page .main-viewport {
     padding: 0 14px 24px !important;
     gap: 14px;
+  }
+  body.home-page .hero-bento-grid {
+    order: -1;
   }
   #defaultHomeContent {
     gap: 22px !important;
@@ -691,15 +705,22 @@ img {
   .hero-bento-grid {
     grid-template-columns: 1fr;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .bento-primary {
     aspect-ratio: 16 / 9;
+    min-width: 0;
   }
   .hero-bento-track {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 76%;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -869,6 +890,9 @@ img {
     grid-template-columns: none;
     grid-auto-columns: 44%;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -1084,6 +1108,9 @@ img {
     grid-template-columns: none;
     grid-auto-columns: 82%;
     gap: 12px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -1137,20 +1164,29 @@ img {
     display: flex;
     flex-direction: column;
     gap: 18px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .player-main-stage {
     order: 1;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .player-left-col {
     display: flex !important;
     order: 2;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .player-right-col {
     display: flex !important;
     order: 3;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .player-column .section-header {
     margin-bottom: 12px !important;
@@ -1164,9 +1200,14 @@ img {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+    width: 100%;
+    min-width: 0;
   }
   .sidebar-game-item {
     min-height: 58px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     padding: 8px 10px;
   }
 }
@@ -1198,6 +1239,7 @@ img {
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .game-stage-container {
@@ -1360,6 +1402,7 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   .game-stage-container {
     margin-inline: -14px;
     width: calc(100% + 28px);
+    max-width: 100vw;
     border-radius: 0;
     border-left: none;
     border-right: none;
@@ -1399,13 +1442,19 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .control-left-meta {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1 1 240px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .player-thumb-icon {
@@ -1419,7 +1468,10 @@ body.immersive-fullscreen .stage-exit-fs-btn {
 .player-info-text {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0%;
+  width: 0;
   min-width: 0;
+  max-width: 100%;
 }
 
 .player-game-title {
@@ -1445,6 +1497,8 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .control-btn {
@@ -1494,15 +1548,41 @@ body.immersive-fullscreen .stage-exit-fs-btn {
     flex-direction: column;
     align-items: stretch;
     padding: 12px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .control-left-meta {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    align-items: flex-start;
+  }
+  .player-game-title {
+    font-size: 1.08rem;
+  }
+  .player-game-tagline {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
   }
   .control-actions-group {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
+    min-width: 0;
   }
   .control-actions-group .control-btn {
     min-height: 44px;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     justify-content: center;
     padding: 8px 10px;
   }
@@ -1527,6 +1607,10 @@ body.immersive-fullscreen .stage-exit-fs-btn {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
   .mobile-quick-label {
     font-family: var(--font-heading);
@@ -1539,7 +1623,12 @@ body.immersive-fullscreen .stage-exit-fs-btn {
     grid-auto-flow: column;
     grid-auto-columns: 74px;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     padding-bottom: 4px;
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
@@ -1583,6 +1672,9 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .game-details-top-meta {
@@ -1633,6 +1725,9 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .game-description-body {
@@ -1640,6 +1735,9 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   color: var(--text-secondary);
   line-height: 1.65;
   white-space: pre-line;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .game-description-wrap.is-collapsed .game-description-body {
@@ -1739,6 +1837,7 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .sidebar-game-list {
@@ -1776,6 +1875,8 @@ body.immersive-fullscreen .stage-exit-fs-btn {
 .sidebar-game-info {
   display: flex;
   flex-direction: column;
+  flex: 1 1 0%;
+  width: 0;
   min-width: 0;
 }
 
@@ -1791,6 +1892,9 @@ body.immersive-fullscreen .stage-exit-fs-btn {
 .sidebar-game-cat {
   font-size: 0.72rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (max-width: 600px) {
@@ -3400,6 +3504,9 @@ input, textarea, select, button {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 8px 12px;
     background: rgba(115, 87, 255, 0.14);
     border: 1px solid rgba(115, 87, 255, 0.35);
@@ -3411,6 +3518,8 @@ input, textarea, select, button {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  flex: 1;
   font-size: 0.78rem;
   color: #EAECEF;
   line-height: 1.35;

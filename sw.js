@@ -32,7 +32,9 @@ const ASSET_REWRITES = {
   '/assets/index-BOB8fjTq.css': '/trust-issues/assets/index-BOB8fjTq.css',
   '/assets/index-DbnShG_P.js': '/trust-issues/assets/index-DbnShG_P.js',
   '/assets/index-A_vNoe2W.js': '/vector-flip/assets/index-A_vNoe2W.js',
-  '/assets/index-B7YF1nYG.css': '/vector-flip/assets/index-B7YF1nYG.css'
+  '/assets/index-B7YF1nYG.css': '/vector-flip/assets/index-B7YF1nYG.css',
+  '/assets/index-BoJum0Y1.js': '/carrom-club/assets/index-BoJum0Y1.js',
+  '/assets/index-DT_70iej.css': '/carrom-club/assets/index-DT_70iej.css'
 };
 
 self.addEventListener('install', (event) => {

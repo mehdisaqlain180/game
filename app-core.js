@@ -25,7 +25,7 @@ const LEVEL_RANKS = [
 ];
 
 const RAGE_SLUGS = ["dont-trust-the-floor", "one-button-hell", "the-fake-exit", "trust-issues", "reality-changes"];
-const BOARD_SLUGS = ["obsidian-chess", "connect-four", "neon-grid-tic-tac-toe"];
+const BOARD_SLUGS = ["obsidian-chess", "connect-four", "neon-grid-tic-tac-toe", "carrom-club", "ludo"];
 
 const ACHIEVEMENTS_CATALOG = [
   {
@@ -47,7 +47,7 @@ const ACHIEVEMENTS_CATALOG = [
   {
     id: "catalog-master",
     title: "Catalog Master",
-    description: "Launch all 17 games on Gravity Games.",
+    description: "Launch all 26 games on Gravity Games.",
     xp: 100,
     icon: "crown",
     check: (ctx) => ctx.exploredCount >= ctx.totalGames
@@ -111,7 +111,7 @@ const ACHIEVEMENTS_CATALOG = [
   {
     id: "grand-tactician",
     title: "Grand Tactician",
-    description: "Play Chess, Connect Four, and Neon Tic-Tac-Toe.",
+    description: "Play 3 board classics like Chess, Connect Four, Carrom, or Ludo.",
     xp: 45,
     icon: "trophy",
     check: (ctx) => ctx.boardPlayedCount >= 3
@@ -431,7 +431,7 @@ const AppState = {
 
   _buildAchievementContext(state, favoritesCountOverride = null) {
     const games = window.GamesRegistry ? window.GamesRegistry.getAll() : [];
-    const totalGames = games.length || 17;
+    const totalGames = games.length || 26;
     const playedSet = new Set(state.playedSlugs || []);
     const genresPlayed = new Set(
       games.filter(g => playedSet.has(g.slug)).map(g => g.category.toLowerCase())
@@ -549,7 +549,7 @@ const AppState = {
     const state = this._loadEngagement();
     const today = getTodayDateKey();
     const yesterday = getOffsetDateKey(-1);
-    const totalGames = window.GamesRegistry ? window.GamesRegistry.getAll().length : 17;
+    const totalGames = window.GamesRegistry ? window.GamesRegistry.getAll().length : 26;
 
     let activeStreak = state.currentStreak;
     if (state.lastPlayDate && state.lastPlayDate !== today && state.lastPlayDate !== yesterday) {

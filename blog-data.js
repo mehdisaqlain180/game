@@ -1,10 +1,32 @@
 /**
- * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (29 Articles)
- * 12 Curated SEO Listicles & Roundups + 17 Dedicated Game Strategy Guides
+ * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (39 Articles)
+ * 13 Curated SEO Listicles & Roundups + 26 Dedicated Game Strategy Guides
  * gravitygamez.fun
  */
 
 const BLOG_ARTICLES = [
+  {
+    id: "games-online-free",
+    customUrl: "games-online-free",
+    gameSlug: "dont-trust-the-floor",
+    title: "Games Online Free: The Best Way to Play Instantly in 2026 (No Downloads, No Cost)",
+    category: "FEATURED GUIDE",
+    group: "lists",
+    date: "November 28, 2026",
+    readTime: "6 min read",
+    banner: "Images/GravityGamez.png",
+    excerpt: "Looking for games online free? Discover why browser games are booming and how GravityGamez.fun lets you play fun, instant games with no downloads and no sign-ups.",
+    meta: "Looking for games online free? Discover why browser games are booming and how GravityGamez.fun lets you play fun, instant games with no downloads and no sign-ups.",
+    body: `
+      <p>You have ten spare minutes. Maybe you are on a break, waiting for a friend, or just need a mental reset. Looking for games online free? Discover why browser games are booming and how GravityGamez.fun lets you play instant games with no downloads and no cost.</p>
+      <h2>What Are Free Online Games?</h2>
+      <p>Free online games run directly in your browser on desktop, tablet, or phone thanks to HTML5 and WebGL—no installs, no updates, and zero sign-ups.</p>
+    `,
+    followUp: `
+      <h2>Meet GravityGamez.fun: Your Home for Free Online Games</h2>
+      <p>Open GravityGamez.fun, pick from action, puzzle, arcade, and strategy games, and play instantly in your browser.</p>
+    `
+  },
   {
     id: "online-games-for-free",
     customUrl: "online-games-for-free.html",
@@ -1246,6 +1268,241 @@ const BLOG_ARTICLES = [
     meta: "A guide to the best free Minecraft-style browser games in 2026.",
     body: "",
     followUp: ""
+  },
+  {
+    id: "8-ball-pool-guide",
+    gameSlug: "8-ball-pool",
+    title: "8 Ball Pool: Cue Spin Control, Position Play & Beating Tournament AI",
+    category: "BILLIARDS GUIDE",
+    group: "arcade",
+    date: "November 28, 2026",
+    readTime: "5 min read",
+    banner: "8-ball-pool/banner.jpg",
+    excerpt: "Master cue-ball English, break control, and safety positioning under WPA rules to clear the table in 8 Ball Pool.",
+    meta: "Learn cue spin, bank angles, and position play strategies for 8 Ball Pool on Gravity Games.",
+    body: `
+      <p><a href="play.html?game=8-ball-pool">8 Ball Pool</a> pairs sub-stepped 2D rigid-body physics with official WPA 8-Ball rules, rewarding players who think one shot ahead for cue-ball positioning rather than blasting every ball at full power.</p>
+      <h2>1. Shape Your Next Shot with Cue Spin</h2>
+      <ul>
+        <li><strong>Top-Spin (Follow):</strong> Strike above center on the Cue Spin pad so the cue ball rolls forward after impact to open clustered balls.</li>
+        <li><strong>Backspin (Draw):</strong> Aim low on the cue ball to pull backward away from corner jaws and set up middle-pocket angles.</li>
+        <li><strong>Soft Touch Over Full Power:</strong> Controlled medium-power shots prevent unwanted scratches and keep your cue ball anchored near the center of the table.</li>
+      </ul>
+      <h2>2. Read Clusters Before Picking Solids or Stripes</h2>
+      <p>After the break on an open table, scan both suits before potting your first ball. Choose whichever group has cleaner pocket lanes and no balls glued tightly to a distant rail.</p>
+    `,
+    followUp: `
+      <h2>3. Plan the 8-Ball Angle Early</h2>
+      <p>Keep one easy insurance ball near the center felt so you always have a natural angle onto the 8-ball at the end of your rack.</p>
+    `
+  },
+  {
+    id: "2048-neon-arcade-guide",
+    gameSlug: "2048-neon-arcade",
+    title: "2048 Neon Arcade: Corner-Lock Strategy & Endless 4096 Tips",
+    category: "PUZZLE GUIDE",
+    group: "puzzle",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "2048-neon-arcade/banner.jpg",
+    excerpt: "Keep your largest tile anchored, build descending snake chains, and use Undo charges wisely in 2048 Neon Arcade.",
+    meta: "Master the corner-lock method and reach 2048 and 4096 in 2048 Neon Arcade.",
+    body: `
+      <p><a href="play.html?game=2048-neon-arcade">2048 Neon Arcade</a> looks effortless on your first few swipes, yet random directional moves quickly scatter high tiles across the 4x4 grid and end your run early.</p>
+      <h2>1. Lock Your Highest Tile in One Corner</h2>
+      <ul>
+        <li><strong>Pick Two Primary Directions:</strong> Favor sliding mainly Down and Left (or Up and Right) so your largest tile stays pinned cleanly in one corner.</li>
+        <li><strong>Never Break the Anchor Row:</strong> Keep your anchor row completely filled with 4 tiles before ever swiping away from that edge, avoiding stray 2-spawns behind your boss tile.</li>
+      </ul>
+      <h2>2. Build a Descending Snake Chain</h2>
+      <p>Arrange your second-largest tiles in descending order along the edge feeding your corner anchor—like 512, 256, 128, 64—so merging one low tile cascades cleanly all the way up the chain.</p>
+    `,
+    followUp: `
+      <h2>3. Save Undo Charges for Forced Swipes</h2>
+      <p>Every match grants 3 Undo charges (<strong>Z</strong>). Save them for moments when a bad spawn forces an unwanted upward swipe so you can immediately recover your board order.</p>
+    `
+  },
+  {
+    id: "carrom-club-guide",
+    gameSlug: "carrom-club",
+    title: "Carrom Club: Striker Placement, Rebound Cuts & Covering the Red Queen",
+    category: "BOARD STRATEGY",
+    group: "puzzle",
+    date: "November 28, 2026",
+    readTime: "5 min read",
+    banner: "carrom-club/banner.jpg",
+    excerpt: "Line up baseline angles, avoid striker fouls, and secure the 30-point Red Queen in Carrom Club.",
+    meta: "Winning Carrom Club tactics for striker placement, cut shots, and Queen cover rules.",
+    body: `
+      <p><a href="play.html?game=carrom-club">Carrom Club</a> rewards crisp baseline geometry and calm power control across Solo AI matches and 1v1 pass-and-play tabletop duels.</p>
+      <h2>1. Use the Full Baseline Width</h2>
+      <ul>
+        <li><strong>Slide Before Aiming:</strong> Never shoot blindly from the center of your baseline—slide the striker to either end to turn steep cut shots into clean straight-in pockets.</li>
+        <li><strong>Avoid Striker Fouls:</strong> Watch your follow-through angle when shooting hard into corner pockets; sinking the striker returns one of your cleared coins to the center and ends your turn.</li>
+      </ul>
+      <h2>2. Always Have a Cover Ready for the Red Queen</h2>
+      <p>Pocketing the 30-point Red Queen only counts if you sink one of your own pieces on the very same shot or immediately afterward. Wait until an easy White or Black coin sits near a pocket before attacking the center Queen.</p>
+    `,
+    followUp: `
+      <h2>3. Play Safe Defense on Tight Turns</h2>
+      <p>When no direct pocket exists, nudge your opponent's coins away from pockets or clear clustered pieces toward your own side to set up your next visit.</p>
+    `
+  },
+  {
+    id: "fruit-merger-guide",
+    gameSlug: "fruit-merger",
+    title: "Fruit Merger: Stacking Order, Chain Combos & Reaching Watermelon Supernovas",
+    category: "MERGE GUIDE",
+    group: "puzzle",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "fruit-merger/banner.jpg",
+    excerpt: "Prevent jar overflow, build descending size pyramids, and trigger massive Watermelon fusions in Fruit Merger.",
+    meta: "High-score stacking strategy and power-up timing for Fruit Merger on Gravity Games.",
+    body: `
+      <p><a href="play.html?game=fruit-merger">Fruit Merger</a> blends relaxed drop-puzzle pacing with lively circular physics across 11 glossy fruit tiers inside a neon glass jar.</p>
+      <h2>1. Keep Heavy Fruits Low and Sorted</h2>
+      <ul>
+        <li><strong>Big on One Side, Small on the Other:</strong> Anchor your largest fruits along one bottom corner and keep medium tiers descending beside them so upgrades merge immediately instead of rolling apart.</li>
+        <li><strong>Never Bury Tiny Cherries:</strong> Dropping small cherries beneath heavy melons traps them at the bottom and wastes valuable jar height.</li>
+      </ul>
+      <h2>2. Trigger Rolling Combo Cascades</h2>
+      <p>Use the Next Fruit preview to line up adjacent twins rather than stacking identical pieces directly on top of mismatched gaps—rolling merges push nearby tiers together for multi-step combo multipliers.</p>
+    `,
+    followUp: `
+      <h2>3. Save Shake &amp; Pop Power-Ups for Emergencies</h2>
+      <p>Hold onto <strong>Shake Jar</strong> and <strong>Pop Smallest</strong> until the overflow line flashes—clearing one blocking cherry often unlocks a huge chain reaction toward a Tier 11 Watermelon Supernova.</p>
+    `
+  },
+  {
+    id: "hexorb-arcade-guide",
+    gameSlug: "hexorb-arcade",
+    title: "HexOrb Arcade: Ceiling-Cut Avalanches, Ricochet Bank Shots & Power Orbs",
+    category: "ARCADE GUIDE",
+    group: "arcade",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "hexorb-arcade/banner.jpg",
+    excerpt: "Score huge bonus-bin avalanches by targeting anchor clusters and charging Streak Power Orbs in HexOrb Arcade.",
+    meta: "Master ricochet angles, orb swapping, and 24 puzzle stages in HexOrb Arcade.",
+    body: `
+      <p><a href="play.html?game=hexorb-arcade">HexOrb Arcade</a> rewards players who look at the top of the hex cluster rather than chipping away only at the lowest hanging orbs.</p>
+      <h2>1. Target Anchor Clusters for Ceiling-Cut Avalanches</h2>
+      <ul>
+        <li><strong>Cut at the Root:</strong> Bank your laser sight off the neon side rails to clear high support clusters—every unattached orb hanging below drops straight into the bottom bonus bins for massive multiplier points.</li>
+        <li><strong>Swap Orbs Frequently:</strong> Press <strong>Space</strong>, <strong>Right-Click</strong>, or tap Swap whenever your queued orb completes a cleaner match than the loaded color.</li>
+      </ul>
+      <h2>2. Build Your 5-Shot Streak Gauge</h2>
+      <p>Avoid wasted filler shots! Connecting clears on 5 consecutive launches charges a Streak Power Orb that slices through stubborn roadblocks and frees trapped Star Cores in the 24 Puzzle Stages.</p>
+    `,
+    followUp: `
+      <h2>3. Use Both Rails for Tight Angles</h2>
+      <p>Practice short rail banks near the middle walls when direct center lanes are blocked—ricochet shots let you tuck orbs cleanly behind overhangs.</p>
+    `
+  },
+  {
+    id: "ludo-guide",
+    gameSlug: "ludo",
+    title: "Ludo Arcade: Safe Star Positioning, Split Runners & Winning vs. Smart AI",
+    category: "BOARD STRATEGY",
+    group: "puzzle",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "ludo/banner.jpg",
+    excerpt: "Balance offense and defense by spreading tokens across safe stars and hunting rival captures in Ludo Arcade.",
+    meta: "Smart token management and capture tactics for Ludo Arcade on Gravity Games.",
+    body: `
+      <p>While dice rolls add suspense in <a href="play.html?game=ludo">Ludo Arcade</a>, consistent winners control the board through smart token selection rather than pushing the same single pawn every turn.</p>
+      <h2>1. Deploy Multiple Tokens Early</h2>
+      <ul>
+        <li><strong>Don't Play with One Runner:</strong> Whenever you roll a 6 early on, bring a second and third token out of your yard so you always have flexible move options when rivals threaten a chase.</li>
+        <li><strong>Park on Safe Star Squares:</strong> Aim your stops to land cleanly on protected star tiles whenever an opponent sits within 1–6 steps behind you.</li>
+      </ul>
+      <h2>2. Hunt Exposed Rivals Near Home</h2>
+      <p>Sending an opponent's advanced token back to their yard grants a huge tempo swing plus a bonus roll. Prioritize chasing stray leaders before they reach their safe colored home stretch.</p>
+    `,
+    followUp: `
+      <h2>3. Save Lucky Re-Roll for Clutch Turns</h2>
+      <p>Hold your Lucky Re-Roll option for late-game turns where an exact number is needed to enter home or dodge an immediate capture.</p>
+    `
+  },
+  {
+    id: "water-color-sort-guide",
+    gameSlug: "water-color-sort",
+    title: "Water Color Sort: Buffer Tube Planning & Solving Hard Multi-Layer Levels",
+    category: "PUZZLE GUIDE",
+    group: "puzzle",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "Water-Color-Sort/cover.jpg",
+    excerpt: "Keep an empty buffer vial open, uncover buried colors efficiently, and solve tricky stages in Water Color Sort.",
+    meta: "Step-by-step logic strategies for beating hard levels in Water Color Sort on Gravity Games.",
+    body: `
+      <p><a href="play.html?game=water-color-sort">Water Color Sort</a> turns simple test-tube pouring into a clean logic puzzle where one careless move into an empty vial can deadlock the whole board.</p>
+      <h2>1. Protect Your Empty Buffer Tube</h2>
+      <ul>
+        <li><strong>Think Before Pouring into Empty:</strong> Only start a brand-new empty tube if doing so immediately frees a matching layer underneath or clears two other vials into one.</li>
+        <li><strong>Finish High-Count Colors Early:</strong> Consolidating the most visible top colors quickly opens up extra empty vials for the rest of the level.</li>
+      </ul>
+      <h2>2. Work from the Deepest Traps Outward</h2>
+      <p>Scan tubes that hold four different colors first and identify which top layers need to move to expose the trapped bottom layers.</p>
+    `,
+    followUp: `
+      <h2>3. Use Undo &amp; Extra Tube Wisely</h2>
+      <p>If a sequence stalls, step back with your 5 <strong>Undo</strong> moves before spending your <strong>+ Tube</strong> boost so you save the extra vial for truly dense multi-color boards.</p>
+    `
+  },
+  {
+    id: "terrashift-io-guide",
+    gameSlug: "terrashift-io",
+    title: "TerraShift.io: Territory Loops, Trail Ambushing & Surviving to 100%",
+    category: "ARENA GUIDE",
+    group: "arcade",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "terrashift.io/banner.jpg",
+    excerpt: "Expand safely with smart medium loops, sever rival trails, and climb the live grid leaderboard in TerraShift.io.",
+    meta: "Arena survival tips, flood-fill expansion, and trail-cutting tactics for TerraShift.io.",
+    body: `
+      <p>In <a href="play.html?game=terrashift-io">TerraShift.io</a>, every tile you claim outside your home border leaves an exposed glowing tail—turning every greedy expansion into a high-wire risk against rival pilots.</p>
+      <h2>1. Favor Fast Medium Loops Over Giant Sweeps</h2>
+      <ul>
+        <li><strong>Bank Territory Consistently:</strong> Carving crisp rectangular loops close to your safe border minimizes how long your tail stays vulnerable and steadily pushes your Territory % higher.</li>
+        <li><strong>Square Off Edges:</strong> Filling indented gaps along your territory perimeter lets you capture large blocks in quick bursts without straying far from safety.</li>
+      </ul>
+      <h2>2. Hunt Overextended Rivals</h2>
+      <p>Keep watch for nearby opponents venturing deep into open space. Cutting directly across an active rival trail eliminates them instantly and protects your flank while you expand.</p>
+    `,
+    followUp: `
+      <h2>3. Use Edges &amp; Fullscreen Awareness</h2>
+      <p>Play in Fullscreen mode for wide arena visibility, and use the outer arena walls to protect one side while claiming long border strips safely.</p>
+    `
+  },
+  {
+    id: "neon-dojo-slicer-guide",
+    gameSlug: "neon-dojo-slicer",
+    title: "Neon Dojo Slicer: Multi-Fruit Combo Arcs, Banana Buffs & Unlocking Blades",
+    category: "ACTION GUIDE",
+    group: "action",
+    date: "November 28, 2026",
+    readTime: "4 min read",
+    banner: "neon-dojo-slicer/banner.jpg",
+    excerpt: "Time apex sweeps for 4+ fruit combos, chain Arcade banana powers, and unlock every neon blade in Neon Dojo Slicer.",
+    meta: "High-score combo slicing tips, Classic vs Arcade strategies, and blade unlocks in Neon Dojo Slicer.",
+    body: `
+      <p><a href="play.html?game=neon-dojo-slicer">Neon Dojo Slicer</a> rewards clean single-stroke arcs over frantic scribbling—especially when bombs weave right between high-value fruit waves.</p>
+      <h2>1. Slice at the Top of the Arc</h2>
+      <ul>
+        <li><strong>Wait Half a Beat for the Apex:</strong> Fruits briefly slow down at the peak of their toss and cluster together—giving you clean 3x, 4x, and 5x combo swipes in one fluid stroke.</li>
+        <li><strong>Keep Swipes Short Near Bombs:</strong> Avoid dragging wildly across the entire canvas when a dark bomb rises beside a wave; use tight horizontal or diagonal cuts instead.</li>
+      </ul>
+      <h2>2. Maximize Power-Up Bananas in Arcade Mode</h2>
+      <p>In 60-second Arcade Mode, always prioritize <strong>Freeze</strong> (slows fruit &amp; stops the clock), <strong>Frenzy</strong> (floods the screen for easy 6+ combos), and <strong>2X Score</strong> bananas to skyrocket your personal best.</p>
+    `,
+    followUp: `
+      <h2>3. Unlock Cyber Violet &amp; Crimson Flame Blades</h2>
+      <p>Switch to 90-second bomb-free Zen Mode whenever you want stress-free combo practice to grind total fruit slices toward the Crimson Flame blade unlock.</p>
+    `
   }
 ];
 
