@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFRTFWCV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title id="articlePageTitle">Gaming Guide — Gravity Games</title>
@@ -165,9 +171,16 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const urlParams = new URLSearchParams(window.location.search);
-      const articleId = urlParams.get("id") || "dont-trust-the-floor-guide";
+      const rawArticleId = urlParams.get("id");
       const articles = window.BLOG_ARTICLES || [];
-      const data = articles.find(a => a.id === articleId) || articles[0];
+      const data = rawArticleId && rawArticleId.trim()
+        ? articles.find(a => a.id.toLowerCase() === rawArticleId.trim().toLowerCase())
+        : (articles.find(a => a.id === "dont-trust-the-floor-guide") || articles[0]);
+
+      if (rawArticleId && rawArticleId.trim() && !data) {
+        window.location.replace("/404.html");
+        return;
+      }
 
       if (data) {
         const origin = window.location.origin;

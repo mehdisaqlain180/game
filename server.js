@@ -51,8 +51,11 @@ function toIsoDate(dateStr = '') {
 }
 
 function buildPlayHtml(gameSlug) {
-  const game = GAMES_DATA.find((g) => g.slug === gameSlug) || GAMES_DATA[0];
-  if (!game) return playTemplate;
+  const cleanSlug = String(gameSlug || '').trim().toLowerCase();
+  const game = cleanSlug
+    ? GAMES_DATA.find((g) => g.slug.toLowerCase() === cleanSlug)
+    : GAMES_DATA[0];
+  if (!game) return cleanSlug ? null : playTemplate;
 
   const pageTitle = `Play ${game.title} Free Online — Gravity Games`;
   const pageDesc = `${game.tagline} ${game.description}`.slice(0, 160);
@@ -183,8 +186,11 @@ function buildPlayHtml(gameSlug) {
 }
 
 function buildArticleHtml(articleId) {
-  const article = BLOG_ARTICLES.find((a) => a.id === articleId) || BLOG_ARTICLES[0];
-  if (!article) return articleTemplate;
+  const cleanId = String(articleId || '').trim().toLowerCase();
+  const article = cleanId
+    ? BLOG_ARTICLES.find((a) => a.id.toLowerCase() === cleanId)
+    : BLOG_ARTICLES[0];
+  if (!article) return cleanId ? null : articleTemplate;
 
   const pageTitle = `${article.title} — Gravity Games`;
   const pageDesc = article.meta || article.excerpt || '';
@@ -467,6 +473,12 @@ function buildGenreHtml(rawGenreSlug) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFRTFWCV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${escapeHtml(genre.seoTitle)}</title>
@@ -808,6 +820,12 @@ function buildTagHtml(rawTagSlug) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PFRTFWCV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${escapeHtml(tag.seoTitle)}</title>
@@ -1095,12 +1113,20 @@ app.get(['/tags/:tag', '/tags/:tag.html'], (req, res) => {
 
 app.get(['/play', '/play.html'], (req, res) => {
   const gameSlug = typeof req.query.game === 'string' ? req.query.game : '';
-  res.type('html').send(buildPlayHtml(gameSlug));
+  const html = buildPlayHtml(gameSlug);
+  if (!html) {
+    return res.status(404).sendFile(path.join(__dirname, '404.html'));
+  }
+  res.type('html').send(html);
 });
 
 app.get(['/article', '/article.html'], (req, res) => {
   const articleId = typeof req.query.id === 'string' ? req.query.id : '';
-  res.type('html').send(buildArticleHtml(articleId));
+  const html = buildArticleHtml(articleId);
+  if (!html) {
+    return res.status(404).sendFile(path.join(__dirname, '404.html'));
+  }
+  res.type('html').send(html);
 });
 
 app.use(

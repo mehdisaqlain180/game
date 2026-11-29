@@ -56,5 +56,32 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then(async (response) => {
+        if (response.status === 404) {
+          const contentType = response.headers.get('content-type') || '';
+          if (contentType.includes('text/html')) {
+            const body = await response.clone().text();
+            if (body.includes('ERROR 404') || body.includes('Level Not Found')) {
+              return response;
+            }
+          }
+          const page404Res = await fetch('/404.html');
+          if (page404Res.ok) {
+            const page404Html = await page404Res.text();
+            return new Response(page404Html, {
+              status: 404,
+              statusText: 'Not Found',
+              headers: { 'Content-Type': 'text/html; charset=utf-8' }
+            });
+          }
+        }
+        return response;
+      })
+    );
+    return;
+  }
+
   event.respondWith(fetch(event.request));
 });

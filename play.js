@@ -22,6 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let gameSlug = urlParams.get("game");
   let currentGame = GamesRegistry.getBySlug(gameSlug);
 
+  if (gameSlug && gameSlug.trim() && !currentGame) {
+    window.location.replace("/404.html");
+    return;
+  }
+
   if (!currentGame) {
     currentGame = GamesRegistry.getAll()[0];
     gameSlug = currentGame.slug;
