@@ -534,6 +534,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function getSuggestedGames(searchQuery, categoryOrType, sortMode, personalRatings, limit = 8) {
+    const all = GamesRegistry.getAll();
+    const q = (searchQuery || "").trim().toLowerCase();
+    const tokens = q.split(/\s+/).filter(Boolean);
+
+    const scoreGame = (game) => {
+      let score = 0;
+      const title = (game.title || "").toLowerCase();
+      const cat = (game.category || "").toLowerCase();
+      const tagline = (game.tagline || "").toLowerCase();
+      const tags = (game.tags || []).map(t => String(t).toLowerCase());
+      const haystack = `${title} ${cat} ${tags.join(" ")} ${tagline}`;
+
+      for (const tok of tokens) {
+        if (title.startsWith(tok)) score += 12;
+        else if (title.includes(tok)) score += 8;
+        if (tags.some(t => t.startsWith(tok) || t.includes(tok))) score += 6;
+        if (cat.startsWith(tok) || cat.includes(tok)) score += 5;
+        if (tagline.includes(tok)) score += 3;
+
+        // Character bigram overlap for partial/fuzzy queries like "amaz" -> "maze"/"arena"/etc.
+        if (tok.length >= 2) {
+          for (let i = 0; i < tok.length - 1; i++) {
+            const bi = tok.slice(i, i + 2);
+            if (title.includes(bi)) score += 1.2;
+            else if (haystack.includes(bi)) score += 0.5;
+          }
+        }
+      }
+
+      if (categoryOrType && categoryOrType !== "all" && categoryOrType !== "favorites" && categoryOrType !== "trending") {
+        if (cat === categoryOrType.toLowerCase()) score += 4;
+      }
+
+      if (game.featured) score += 2.5;
+      if (game.trending) score += 2;
+      score += (Number(game.rating) || 4) * 0.5;
+      return score;
+    };
+
+    const ranked = [...all]
+      .map(game => ({ game, score: scoreGame(game) }))
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return GamesRegistry.parsePlays(b.game.plays) - GamesRegistry.parsePlays(a.game.plays);
+      })
+      .slice(0, limit)
+      .map(entry => entry.game);
+
+    return sortMode && sortMode !== "featured"
+      ? GamesRegistry.sortGames(ranked, sortMode, personalRatings)
+      : ranked;
+  }
+
   function applyFilter(categoryOrType, searchQuery = "", sortMode = activeSort) {
     activeCategory = categoryOrType;
     activeSort = sortMode || "featured";
@@ -586,6 +640,18 @@ document.addEventListener("DOMContentLoaded", () => {
     filteredSection.classList.remove("hidden");
     filterBanner.classList.remove("hidden");
 
+    if (games.length === 0 && cleanSearch) {
+      const suggestedGames = getSuggestedGames(searchQuery, categoryOrType, activeSort, personalRatings, 8);
+      let suggestedTitle = "Suggested Games You Might Like";
+      if (activeSort !== "featured") {
+        suggestedTitle = `${suggestedTitle} · ${SORT_LABELS[activeSort] || activeSort}`;
+      }
+      filterTitle.textContent = suggestedTitle;
+      filterCounter.textContent = `${suggestedGames.length} ${suggestedGames.length === 1 ? "game" : "games"}`;
+      filteredGrid.innerHTML = suggestedGames.map(createCoverCardHTML).join("");
+      return;
+    }
+
     let titleText = categoryOrType === "all" ? "All Games" : `${categoryOrType} Games`;
     if (categoryOrType === "favorites") titleText = "Saved Favorites";
     if (categoryOrType === "trending") titleText = "Trending & Hot Games";
@@ -597,15 +663,12 @@ document.addEventListener("DOMContentLoaded", () => {
     filterCounter.textContent = `${games.length} ${games.length === 1 ? "game" : "games"}`;
 
     if (games.length === 0) {
-      const emptyHint = categoryOrType === "favorites"
-        ? "Tap the Favorite button on any game page to save it here for instant access."
-        : 'Try searching for another keyword like "platformer", "3D", "chess", or "puzzle".';
+      const suggestedGames = getSuggestedGames("", "all", activeSort, personalRatings, 8);
       filteredGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 48px 20px; text-align: center; color: var(--text-secondary);">
-          <h3 style="color: #FFFFFF; font-size: 1.2rem; font-family: var(--font-heading); margin-bottom: 8px;">No games found</h3>
-          <p style="font-size: 0.92rem; max-width: 440px; margin: 0 auto;">${emptyHint}</p>
-          <button onclick="window.resetHomeFilters()" class="filter-pill pill-action" style="margin-top: 18px; min-height: 44px; padding: 10px 20px; display: inline-flex;">View All Games</button>
+        <div style="grid-column: 1 / -1; padding: 12px 0 4px; color: var(--text-secondary); font-size: 0.92rem;">
+          Tap the Favorite button on any game page to save it here. Meanwhile, here are some popular picks to try:
         </div>
+        ${suggestedGames.map(createCoverCardHTML).join("")}
       `;
     } else {
       filteredGrid.innerHTML = games.map(createCoverCardHTML).join("");
@@ -688,6 +751,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const qParam = urlParams.get("q");
   const catParam = urlParams.get("cat");
   const sortParam = urlParams.get("sort");
+
+  const btnHomeCopyShare = document.getElementById("btnHomeCopyShare");
+  if (btnHomeCopyShare) {
+    btnHomeCopyShare.addEventListener("click", () => {
+      if (window.ArcadeAudio) ArcadeAudio.playClick();
+      const shareUrl = "https://gravitygamez.fun/";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast("Link copied to clipboard", "copy");
+        }).catch(() => {
+          showToast("Share: gravitygamez.fun", "info");
+        });
+      } else {
+        showToast("Share: gravitygamez.fun", "info");
+      }
+    });
+  }
 
   renderHeroBento();
   renderEngagementUI();

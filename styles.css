@@ -3590,3 +3590,118 @@ a, button {
   white-space: nowrap;
   border: 0;
 }
+
+/* 15. HOMEPAGE EDITORIAL SEO & SOCIAL SHARING CARD */
+.home-seo-card {
+  background: var(--bg-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-seo-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-seo-heading {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.home-seo-prose p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.home-share-strip {
+  padding-top: 18px;
+  border-top: var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.home-share-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-share-label strong {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.home-share-label span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.social-share-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: var(--border-subtle);
+  color: #EAECEF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.social-share-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: rgba(115, 87, 255, 0.5);
+  color: #FFFFFF;
+}
+
+.social-share-copy {
+  border-color: rgba(184, 255, 54, 0.32);
+  color: var(--accent-action);
+}
+
+.social-share-copy:hover {
+  background: rgba(184, 255, 54, 0.12);
+  border-color: rgba(184, 255, 54, 0.6);
+  color: var(--accent-action);
+}
+
+@media (max-width: 640px) {
+  .home-seo-card {
+    padding: 18px 16px;
+  }
+  .social-share-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .social-share-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
