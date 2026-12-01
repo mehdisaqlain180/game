@@ -512,6 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function triggerPreGameSplash() {
+    if (window.BgMusic) BgMusic.pauseForGame();
     clearTimeout(splashTimer);
     minSettlePassed = false;
     iframeLoaded = false;
@@ -535,6 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   gameIframe.addEventListener("load", () => {
+    if (window.BgMusic) BgMusic.pauseForGame();
     iframeLoaded = true;
     if (minSettlePassed) dismissSplash();
   });
@@ -542,6 +544,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnSkipSplash) {
     btnSkipSplash.addEventListener("click", () => {
       if (window.ArcadeAudio) ArcadeAudio.playClick();
+      if (window.BgMusic) BgMusic.pauseForGame();
       dismissSplash();
     });
   }

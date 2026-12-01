@@ -8,7 +8,9 @@ const STORAGE_KEYS = {
   FAVORITES: "gravity_favorites_v1",
   RECENTLY_PLAYED: "gravity_recent_v1",
   THEATER_MODE: "gravity_theater_pref_v1",
-  ENGAGEMENT: "gravity_engagement_v1"
+  ENGAGEMENT: "gravity_engagement_v1",
+  BGM_ENABLED: "gravity_bgm_enabled_v1",
+  BGM_TIME: "gravity_bgm_time_v1"
 };
 
 const LEVEL_RANKS = [
@@ -777,9 +779,278 @@ function launchRandomGame(excludeSlug = null) {
 }
 
 /**
+ * Sitewide Low-Volume Background Music Controller (/bgmusic.mp3)
+ * Plays softly across browse/guide/tag/genre pages and pauses automatically when any game starts.
+ */
+const BgMusic = {
+  LOW_VOLUME: 0.12,
+  _audio: null,
+  _pausedForGame: false,
+  _initialized: false,
+  _unlockAttached: false,
+  _timeRestored: false,
+  _btnEl: null,
+
+  isEnabled() {
+    try {
+      return localStorage.getItem(STORAGE_KEYS.BGM_ENABLED) !== "false";
+    } catch {
+      return true;
+    }
+  },
+
+  setEnabled(enabled) {
+    const val = Boolean(enabled);
+    try {
+      localStorage.setItem(STORAGE_KEYS.BGM_ENABLED, val ? "true" : "false");
+    } catch {
+      // Ignore storage errors
+    }
+    if (!val) {
+      this._pauseAudio();
+    } else if (!this._pausedForGame && !document.hidden) {
+      this._attemptPlay();
+    }
+    this._syncButtonUI();
+    return val;
+  },
+
+  toggle() {
+    const next = !this.isEnabled();
+    this.setEnabled(next);
+    if (next && this._pausedForGame) {
+      showToast("Site music enabled (paused while playing a game)");
+    } else {
+      showToast(next ? "Background music enabled" : "Background music muted");
+    }
+    return next;
+  },
+
+  isPausedForGame() {
+    return this._pausedForGame;
+  },
+
+  pauseForGame() {
+    this._pausedForGame = true;
+    this._pauseAudio();
+    this._syncButtonUI();
+  },
+
+  resumeFromGame() {
+    this._pausedForGame = false;
+    if (this.isEnabled() && !document.hidden) {
+      this._attemptPlay();
+    }
+    this._syncButtonUI();
+  },
+
+  _ensureAudio() {
+    if (this._audio) return this._audio;
+    try {
+      const audio = new Audio("/bgmusic.mp3");
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.volume = this.LOW_VOLUME;
+
+      const restoreSavedTime = () => {
+        if (this._timeRestored) return;
+        this._timeRestored = true;
+        try {
+          const saved = parseFloat(sessionStorage.getItem(STORAGE_KEYS.BGM_TIME) || "0");
+          if (Number.isFinite(saved) && saved > 0) {
+            const dur = audio.duration;
+            audio.currentTime = Number.isFinite(dur) && dur > 0 ? saved % dur : saved;
+          }
+        } catch {
+          // Ignore invalid seek
+        }
+      };
+
+      audio.addEventListener("loadedmetadata", restoreSavedTime, { once: true });
+      audio.addEventListener("playing", () => this._syncButtonUI());
+      audio.addEventListener("pause", () => {
+        this._saveCurrentTime();
+        this._syncButtonUI();
+      });
+      audio.addEventListener("ended", () => this._syncButtonUI());
+      audio.addEventListener("error", () => {
+        // Keep UI clean if audio file is unavailable
+      });
+
+      this._audio = audio;
+    } catch {
+      this._audio = null;
+    }
+    return this._audio;
+  },
+
+  _saveCurrentTime() {
+    if (!this._audio) return;
+    try {
+      if (Number.isFinite(this._audio.currentTime) && this._audio.currentTime > 0) {
+        sessionStorage.setItem(STORAGE_KEYS.BGM_TIME, String(this._audio.currentTime));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  },
+
+  _pauseAudio() {
+    if (!this._audio) return;
+    this._saveCurrentTime();
+    try {
+      if (!this._audio.paused) {
+        this._audio.pause();
+      }
+    } catch {
+      // Ignore
+    }
+  },
+
+  _attemptPlay() {
+    if (this._pausedForGame || !this.isEnabled() || document.hidden) return;
+    const audio = this._ensureAudio();
+    if (!audio) return;
+    audio.volume = this.LOW_VOLUME;
+    if (!audio.paused) {
+      this._syncButtonUI();
+      return;
+    }
+    try {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            this._syncButtonUI();
+          })
+          .catch(() => {
+            // Browser blocked unmuted autoplay until first user gesture
+            this._attachGestureUnlock();
+          });
+      }
+    } catch {
+      this._attachGestureUnlock();
+    }
+  },
+
+  _attachGestureUnlock() {
+    if (this._unlockAttached) return;
+    this._unlockAttached = true;
+
+    const onFirstGesture = (event) => {
+      if (event && event.target && event.target.closest && event.target.closest("#btnHeaderBgm")) {
+        return;
+      }
+      if (!this._pausedForGame && this.isEnabled() && !document.hidden) {
+        this._attemptPlay();
+      }
+      detach();
+    };
+
+    const detach = () => {
+      document.removeEventListener("pointerdown", onFirstGesture, true);
+      document.removeEventListener("keydown", onFirstGesture, true);
+      document.removeEventListener("click", onFirstGesture, true);
+      this._unlockAttached = false;
+    };
+
+    document.addEventListener("pointerdown", onFirstGesture, { capture: true, passive: true });
+    document.addEventListener("keydown", onFirstGesture, { capture: true, passive: true });
+    document.addEventListener("click", onFirstGesture, { capture: true, passive: true });
+  },
+
+  _mountHeaderToggle() {
+    if (this._btnEl && document.body.contains(this._btnEl)) return;
+    const navGroup = document.querySelector(".site-header .header-nav-group");
+    if (!navGroup) return;
+
+    let btn = document.getElementById("btnHeaderBgm");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btnHeaderBgm";
+      btn.className = "btn-bgm-toggle";
+      const surpriseBtn = navGroup.querySelector(".btn-surprise");
+      if (surpriseBtn) {
+        navGroup.insertBefore(btn, surpriseBtn);
+      } else {
+        navGroup.appendChild(btn);
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      this.toggle();
+    });
+    this._btnEl = btn;
+    this._syncButtonUI();
+  },
+
+  _syncButtonUI() {
+    const btn = this._btnEl || document.getElementById("btnHeaderBgm");
+    if (!btn) return;
+    const enabled = this.isEnabled();
+    const isPlaying = Boolean(this._audio && !this._audio.paused && !this._pausedForGame && enabled);
+
+    btn.classList.toggle("is-muted", !enabled);
+    btn.classList.toggle("is-playing", isPlaying);
+    btn.setAttribute("aria-pressed", String(enabled));
+
+    let label = "Music";
+    let title = "Toggle background music";
+    if (!enabled) {
+      label = "Muted";
+      title = "Unmute background music";
+    } else if (this._pausedForGame) {
+      label = "Paused";
+      title = "Background music paused while playing a game";
+    }
+
+    btn.setAttribute("title", title);
+    btn.setAttribute("aria-label", title);
+
+    const iconSvg = enabled
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="2" y1="2" x2="22" y2="22"></line></svg>`;
+
+    btn.innerHTML = `${iconSvg}<span class="bgm-btn-label">${label}</span>`;
+  },
+
+  init() {
+    if (this._initialized) return;
+    this._initialized = true;
+
+    if (document.body && document.body.classList.contains("player-page")) {
+      this._pausedForGame = true;
+    }
+
+    this._mountHeaderToggle();
+
+    if (!this._pausedForGame && this.isEnabled()) {
+      this._ensureAudio();
+      this._attemptPlay();
+      this._attachGestureUnlock();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        this._pauseAudio();
+      } else if (!this._pausedForGame && this.isEnabled()) {
+        this._attemptPlay();
+      }
+      this._syncButtonUI();
+    });
+
+    window.addEventListener("pagehide", () => this._saveCurrentTime());
+    window.addEventListener("beforeunload", () => this._saveCurrentTime());
+  }
+};
+
+/**
  * Global Header & Keyboard Interactions
  */
 document.addEventListener("DOMContentLoaded", () => {
+  BgMusic.init();
+
   document.querySelectorAll(".js-random-game").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -817,6 +1088,7 @@ if ("serviceWorker" in navigator) {
 if (typeof window !== "undefined") {
   window.ACHIEVEMENTS_CATALOG = ACHIEVEMENTS_CATALOG;
   window.ArcadeAudio = ArcadeAudio;
+  window.BgMusic = BgMusic;
   window.AppState = AppState;
   window.showToast = showToast;
   window.launchRandomGame = launchRandomGame;
