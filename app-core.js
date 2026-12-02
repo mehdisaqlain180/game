@@ -711,6 +711,126 @@ const AppState = {
     }
   },
 
+  // Zero-Auth Cross-Device Portable Sync (GGSYNC1)
+  exportSyncCode() {
+    const payload = {
+      v: 1,
+      favorites: this.getFavorites(),
+      recent: this.getRecentlyPlayed(),
+      engagement: this._loadEngagement()
+    };
+    const json = JSON.stringify(payload);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const checksum = hashDateKey(`ggsync-v1:${b64}`).toString(36);
+    return `GGSYNC1.${checksum}.${b64}`;
+  },
+
+  importSyncCode(rawCode) {
+    const clean = String(rawCode || "").trim();
+    const parts = clean.split(".");
+    if (parts.length !== 3 || parts[0] !== "GGSYNC1") {
+      throw new Error("Invalid sync code format.");
+    }
+    const [, checksum, b64] = parts;
+    const expected = hashDateKey(`ggsync-v1:${b64}`).toString(36);
+    if (checksum !== expected) {
+      throw new Error("Sync code checksum mismatch.");
+    }
+
+    const stdB64 = b64.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = stdB64 + "=".repeat((4 - (stdB64.length % 4)) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    const payload = JSON.parse(new TextDecoder().decode(bytes));
+    if (!payload || typeof payload !== "object" || payload.v !== 1) {
+      throw new Error("Unsupported sync code version.");
+    }
+
+    // Merge Favorites (preserve order, deduplicate)
+    const incomingFavs = Array.isArray(payload.favorites) ? payload.favorites.filter(s => typeof s === "string") : [];
+    const mergedFavs = [...new Set([...this.getFavorites(), ...incomingFavs])];
+    try {
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(mergedFavs));
+    } catch {
+      // Ignore quota errors
+    }
+
+    // Merge Recently Played
+    const incomingRecent = Array.isArray(payload.recent) ? payload.recent.filter(s => typeof s === "string") : [];
+    const mergedRecent = [...new Set([...this.getRecentlyPlayed(), ...incomingRecent])].slice(0, 12);
+    try {
+      localStorage.setItem(STORAGE_KEYS.RECENTLY_PLAYED, JSON.stringify(mergedRecent));
+    } catch {
+      // Ignore quota errors
+    }
+
+    // Deterministic Local-First Merge of Engagement State
+    const localState = this._loadEngagement();
+    const inc = payload.engagement && typeof payload.engagement === "object" ? payload.engagement : {};
+
+    localState.xp = Math.max(Number(localState.xp) || 0, Number(inc.xp) || 0);
+    localState.totalLaunches = Math.max(Number(localState.totalLaunches) || 0, Number(inc.totalLaunches) || 0);
+    localState.longestStreak = Math.max(Number(localState.longestStreak) || 0, Number(inc.longestStreak) || 0);
+
+    const incLast = typeof inc.lastPlayDate === "string" ? inc.lastPlayDate : null;
+    if (!localState.lastPlayDate || (incLast && incLast > localState.lastPlayDate)) {
+      if (incLast) localState.lastPlayDate = incLast;
+      localState.currentStreak = Math.max(Number(localState.currentStreak) || 0, Number(inc.currentStreak) || 0);
+    } else if (incLast === localState.lastPlayDate) {
+      localState.currentStreak = Math.max(Number(localState.currentStreak) || 0, Number(inc.currentStreak) || 0);
+    }
+
+    const incHistory = Array.isArray(inc.historyDates) ? inc.historyDates.filter(d => typeof d === "string") : [];
+    localState.historyDates = [...new Set([...localState.historyDates, ...incHistory])].sort().slice(-60);
+
+    const incDaily = Array.isArray(inc.dailyCompletedDates) ? inc.dailyCompletedDates.filter(d => typeof d === "string") : [];
+    localState.dailyCompletedDates = [...new Set([...localState.dailyCompletedDates, ...incDaily])].sort().slice(-90);
+
+    const incPlayed = Array.isArray(inc.playedSlugs) ? inc.playedSlugs.filter(s => typeof s === "string") : [];
+    localState.playedSlugs = [...new Set([...localState.playedSlugs, ...incPlayed])];
+
+    const incRatedRewarded = Array.isArray(inc.ratedRewardedSlugs) ? inc.ratedRewardedSlugs.filter(s => typeof s === "string") : [];
+    localState.ratedRewardedSlugs = [...new Set([...localState.ratedRewardedSlugs, ...incRatedRewarded])];
+
+    const incFavRewarded = Array.isArray(inc.favRewardedSlugs) ? inc.favRewardedSlugs.filter(s => typeof s === "string") : [];
+    localState.favRewardedSlugs = [...new Set([...localState.favRewardedSlugs, ...incFavRewarded])];
+
+    if (inc.personalRatings && typeof inc.personalRatings === "object") {
+      for (const [slug, val] of Object.entries(inc.personalRatings)) {
+        const num = Math.max(1, Math.min(5, Math.round(Number(val) || 0)));
+        if (num > 0 && !(slug in localState.personalRatings)) {
+          localState.personalRatings[slug] = num;
+        }
+      }
+    }
+
+    if (inc.unlockedAchievements && typeof inc.unlockedAchievements === "object") {
+      for (const [id, date] of Object.entries(inc.unlockedAchievements)) {
+        if (!localState.unlockedAchievements[id] && typeof date === "string") {
+          localState.unlockedAchievements[id] = date;
+        }
+      }
+    }
+
+    const newlyUnlocked = this._evaluateAchievementsOnState(localState, mergedFavs.length);
+    this._saveEngagement(localState);
+
+    window.dispatchEvent(new CustomEvent("favorites-updated", { detail: { list: mergedFavs } }));
+    window.dispatchEvent(new CustomEvent("recent-updated", { detail: { list: mergedRecent } }));
+    window.dispatchEvent(new CustomEvent("ratings-updated", { detail: {} }));
+    this._notifyUnlocks(newlyUnlocked);
+
+    return this.getEngagementStats();
+  },
+
   // Theater Mode Preference
   getTheaterMode() {
     return localStorage.getItem(STORAGE_KEYS.THEATER_MODE) === "true";

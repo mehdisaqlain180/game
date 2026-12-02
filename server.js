@@ -17,6 +17,22 @@ const app = express();
 const PORT = 3000;
 const HOST = '0.0.0.0';
 
+app.set('trust proxy', true);
+
+app.use((req, res, next) => {
+  const hostHeader = req.headers.host || '';
+  const hostname = hostHeader.split(':')[0].toLowerCase();
+  const isLocal = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0' || hostname.endsWith('.local');
+  const forwardedProto = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+
+  if (!isLocal && forwardedProto === 'http' && hostHeader) {
+    return res.redirect(301, `https://${hostHeader}${req.originalUrl}`);
+  }
+
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
+
 // Rewrite map migrated from _redirects / sw.js for game bundles referencing root /assets/*
 const ASSET_REWRITES = {
   '/assets/index-D9VmC681.js': "/Don't-Trust-The-Floor/assets/index-D9VmC681.js",
@@ -58,54 +74,79 @@ app.use((req, res, next) => {
 });
 
 app.get(['/games', '/games/', '/games/index.html'], (req, res) => {
-  res.type('html').send(buildGenresIndexHtml());
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(buildGenresIndexHtml());
 });
 
 app.get(['/games/:genre', '/games/:genre/', '/games/:genre.html'], (req, res) => {
   const html = buildGenreHtml(req.params.genre);
   if (!html) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
-  res.type('html').send(html);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 app.get(['/tags', '/tags/', '/tags/index.html'], (req, res) => {
-  res.type('html').send(buildTagsIndexHtml());
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(buildTagsIndexHtml());
 });
 
 app.get(['/tags/:tag', '/tags/:tag/', '/tags/:tag.html'], (req, res) => {
   const html = buildTagHtml(req.params.tag);
   if (!html) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
-  res.type('html').send(html);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 app.get(['/play', '/play.html'], (req, res) => {
   const gameSlug = typeof req.query.game === 'string' ? req.query.game : '';
   const html = buildPlayHtml(gameSlug);
   if (!html) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
-  res.type('html').send(html);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 app.get(['/article', '/article.html'], (req, res) => {
   const articleId = typeof req.query.id === 'string' ? req.query.id : '';
   const html = buildArticleHtml(articleId);
   if (!html) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
     return res.status(404).sendFile(path.join(__dirname, '404.html'));
   }
-  res.type('html').send(html);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(html);
 });
 
 app.use(
   express.static(__dirname, {
     extensions: ['html'],
+    setHeaders: (res, filePath) => {
+      const lower = filePath.toLowerCase();
+      if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      } else if (lower.endsWith('.css')) {
+        res.setHeader('Content-Type', 'text/css; charset=utf-8');
+      } else if (lower.endsWith('.js') || lower.endsWith('.mjs')) {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      } else if (lower.endsWith('.xml')) {
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      } else if (lower.endsWith('.webmanifest')) {
+        res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      }
+    },
   })
 );
 
 app.use((req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 

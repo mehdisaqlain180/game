@@ -105,13 +105,16 @@
           <!-- Game Viewport Container -->
           <div class="game-stage-container" id="gameStageContainer">
             <div class="game-splash-overlay" id="gameSplashOverlay">
-              <img src="loading.gif" alt="Loading animation" class="splash-gif">
-              <p class="splash-game-title" id="splashGameTitle">Loading Game...</p>
-              <div class="splash-progress-track">
-                <div class="splash-progress-bar" id="splashProgressBar"></div>
+              <div class="splash-launch-card">
+                <img id="splashGameIcon" src="favicon.png" alt="Loading game" class="player-thumb-icon" style="width:64px; height:64px; border-radius:14px;">
+                <p class="splash-game-title" id="splashGameTitle">Loading Game...</p>
+                <div class="splash-controls-pills" id="splashControlHint"></div>
+                <div class="splash-progress-track">
+                  <div class="splash-progress-bar" id="splashProgressBar"></div>
+                </div>
+                <button type="button" class="splash-skip-btn" id="btnSkipSplash">Launch Immediately</button>
+                <span class="splash-tip">gravitygamez.fun · Instant Browser Play</span>
               </div>
-              <button type="button" class="splash-skip-btn" id="btnSkipSplash">Launch Immediately</button>
-              <span class="splash-tip">gravitygamez.fun · Instant Browser Play</span>
             </div>
 
             <button type="button" class="stage-exit-fs-btn" id="btnExitFullscreen" aria-label="Exit fullscreen">
@@ -390,6 +393,7 @@
   <script src="blog-data.js"></script>
   <script src="ads-config.js"></script>
   <script src="app-core.js"></script>
+  <script src="previews.js"></script>
   <script src="play.js"></script>
 </body>
 </html>

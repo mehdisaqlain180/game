@@ -61,6 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeCategory = "all";
   let activeSort = "featured";
 
+  function getPeekBtnHTML(game) {
+    return `<button type="button" class="card-peek-btn" data-peek-slug="${game.slug}" title="Quick preview ${game.title}" aria-label="Quick preview ${game.title}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>`;
+  }
+
   // 1. Render Hero Bento Grid using 16:9 widescreen cover.jpg artwork
   function renderHeroBento() {
     if (!heroBentoGrid) return;
@@ -73,52 +77,64 @@ document.addEventListener("DOMContentLoaded", () => {
     const secondary3 = featuredGames[3] || GamesRegistry.getAll()[3]; // Prism Rush
 
     heroBentoGrid.innerHTML = `
-      <a href="play.html?game=${primary.slug}" class="bento-card bento-primary" title="Play ${primary.title}">
-        <img src="${primary.paths.cover}" alt="${primary.title} gameplay artwork" loading="eager" referrerpolicy="no-referrer">
-        <div class="bento-overlay">
-          <div class="card-kicker">
-            <span>Featured Hit</span>
-            <span aria-hidden="true">·</span>
-            <span>${primary.category}</span>
-            <span aria-hidden="true">·</span>
-            <span class="tabular-nums">★ ${primary.rating}</span>
+      <div class="bento-slot bento-primary">
+        <a href="play.html?game=${primary.slug}" class="bento-card" data-slug="${primary.slug}" title="Play ${primary.title}">
+          <img src="${primary.paths.cover}" alt="${primary.title} gameplay artwork" loading="eager" referrerpolicy="no-referrer">
+          <div class="bento-overlay">
+            <div class="card-kicker">
+              <span>Featured Hit</span>
+              <span aria-hidden="true">·</span>
+              <span>${primary.category}</span>
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">★ ${primary.rating}</span>
+            </div>
+            <h2 class="bento-title">${primary.title}</h2>
+            <p class="bento-subtitle">${primary.tagline}</p>
+            <span class="bento-play-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Play Now
+            </span>
           </div>
-          <h2 class="bento-title">${primary.title}</h2>
-          <p class="bento-subtitle">${primary.tagline}</p>
-          <span class="bento-play-btn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Play Now
-          </span>
-        </div>
-      </a>
+        </a>
+        ${getPeekBtnHTML(primary)}
+      </div>
 
       <div class="hero-bento-track">
-        <a href="play.html?game=${secondary1.slug}" class="bento-card bento-compact" title="Play ${secondary1.title}">
-          <img src="${secondary1.paths.cover}" alt="${secondary1.title} artwork" loading="eager" referrerpolicy="no-referrer">
-          <div class="bento-overlay">
-            <span class="card-kicker">${secondary1.category} · ★ ${secondary1.rating}</span>
-            <h3 class="bento-title">${secondary1.title}</h3>
-            <p class="bento-subtitle">${secondary1.tagline}</p>
-          </div>
-        </a>
+        <div class="bento-slot bento-compact">
+          <a href="play.html?game=${secondary1.slug}" class="bento-card" data-slug="${secondary1.slug}" title="Play ${secondary1.title}">
+            <img src="${secondary1.paths.cover}" alt="${secondary1.title} artwork" loading="eager" referrerpolicy="no-referrer">
+            <div class="bento-overlay">
+              <span class="card-kicker">${secondary1.category} · ★ ${secondary1.rating}</span>
+              <h3 class="bento-title">${secondary1.title}</h3>
+              <p class="bento-subtitle">${secondary1.tagline}</p>
+            </div>
+          </a>
+          ${getPeekBtnHTML(secondary1)}
+        </div>
 
-        <a href="play.html?game=${secondary2.slug}" class="bento-card bento-compact" title="Play ${secondary2.title}">
-          <img src="${secondary2.paths.cover}" alt="${secondary2.title} artwork" loading="eager" referrerpolicy="no-referrer">
-          <div class="bento-overlay">
-            <span class="card-kicker">${secondary2.category} · ★ ${secondary2.rating}</span>
-            <h3 class="bento-title">${secondary2.title}</h3>
-            <p class="bento-subtitle">${secondary2.tagline}</p>
-          </div>
-        </a>
+        <div class="bento-slot bento-compact">
+          <a href="play.html?game=${secondary2.slug}" class="bento-card" data-slug="${secondary2.slug}" title="Play ${secondary2.title}">
+            <img src="${secondary2.paths.cover}" alt="${secondary2.title} artwork" loading="eager" referrerpolicy="no-referrer">
+            <div class="bento-overlay">
+              <span class="card-kicker">${secondary2.category} · ★ ${secondary2.rating}</span>
+              <h3 class="bento-title">${secondary2.title}</h3>
+              <p class="bento-subtitle">${secondary2.tagline}</p>
+            </div>
+          </a>
+          ${getPeekBtnHTML(secondary2)}
+        </div>
 
-        <a href="play.html?game=${secondary3.slug}" class="bento-card bento-compact bento-wide" title="Play ${secondary3.title}">
-          <img src="${secondary3.paths.cover}" alt="${secondary3.title} artwork" loading="eager" referrerpolicy="no-referrer">
-          <div class="bento-overlay">
-            <span class="card-kicker">${secondary3.category} · ★ ${secondary3.rating} · ${secondary3.plays} plays</span>
-            <h3 class="bento-title">${secondary3.title}</h3>
-            <p class="bento-subtitle">${secondary3.tagline}</p>
-          </div>
-        </a>
+        <div class="bento-slot bento-compact bento-wide">
+          <a href="play.html?game=${secondary3.slug}" class="bento-card" data-slug="${secondary3.slug}" title="Play ${secondary3.title}">
+            <img src="${secondary3.paths.cover}" alt="${secondary3.title} artwork" loading="eager" referrerpolicy="no-referrer">
+            <div class="bento-overlay">
+              <span class="card-kicker">${secondary3.category} · ★ ${secondary3.rating} · ${secondary3.plays} plays</span>
+              <h3 class="bento-title">${secondary3.title}</h3>
+              <p class="bento-subtitle">${secondary3.tagline}</p>
+            </div>
+          </a>
+          ${getPeekBtnHTML(secondary3)}
+        </div>
       </div>
     `;
   }
@@ -391,19 +407,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const personal = personalRatings[game.slug];
     const ratingDisplay = personal ? `★ ${personal}/5 (You)` : `★ ${game.rating}`;
     return `
-      <a href="play.html?game=${game.slug}" class="game-cover-card" data-slug="${game.slug}" title="Play ${game.title}">
-        <img src="${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-        <div class="cover-overlay">
-          <div class="cover-card-header">
-            <img src="${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-            <span class="cover-card-title">${game.title}</span>
+      <div class="game-card-slot">
+        <a href="play.html?game=${game.slug}" class="game-cover-card" data-slug="${game.slug}" title="Play ${game.title}">
+          <img src="${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+          <div class="cover-overlay">
+            <div class="cover-card-header">
+              <img src="${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+              <span class="cover-card-title">${game.title}</span>
+            </div>
+            <div class="cover-card-meta">
+              <span class="cover-card-category">${game.category} · ${game.plays}</span>
+              <span class="cover-card-rating tabular-nums">${ratingDisplay}</span>
+            </div>
           </div>
-          <div class="cover-card-meta">
-            <span class="cover-card-category">${game.category} · ${game.plays}</span>
-            <span class="cover-card-rating tabular-nums">${ratingDisplay}</span>
-          </div>
-        </div>
-      </a>
+        </a>
+        ${getPeekBtnHTML(game)}
+      </div>
     `;
   }
 
@@ -491,6 +510,10 @@ document.addEventListener("DOMContentLoaded", () => {
           </a>
         `;
       }).join("");
+    }
+
+    if (window.PreviewEngine) {
+      window.PreviewEngine.refresh();
     }
   }
 
@@ -769,6 +792,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  const btnExportSyncCode = document.getElementById("btnExportSyncCode");
+  const syncCodeDisplayWrap = document.getElementById("syncCodeDisplayWrap");
+  const syncCodeOutput = document.getElementById("syncCodeOutput");
+  const syncCodeInput = document.getElementById("syncCodeInput");
+  const btnImportSyncCode = document.getElementById("btnImportSyncCode");
+
+  if (btnExportSyncCode && window.AppState) {
+    btnExportSyncCode.addEventListener("click", () => {
+      if (window.ArcadeAudio) ArcadeAudio.playClick();
+      const code = AppState.exportSyncCode();
+      if (syncCodeOutput) syncCodeOutput.value = code;
+      if (syncCodeDisplayWrap) syncCodeDisplayWrap.classList.remove("hidden");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          showToast("Portable Sync Code copied!", "copy");
+        }).catch(() => {
+          showToast("Sync code generated — copy from box", "info");
+        });
+      } else {
+        showToast("Sync code generated — copy from box", "info");
+      }
+    });
+  }
+
+  if (btnImportSyncCode && syncCodeInput && window.AppState) {
+    btnImportSyncCode.addEventListener("click", () => {
+      if (window.ArcadeAudio) ArcadeAudio.playClick();
+      const raw = syncCodeInput.value.trim();
+      if (!raw) {
+        showToast("Paste a GGSYNC1 code first", "info");
+        return;
+      }
+      try {
+        const merged = AppState.importSyncCode(raw);
+        syncCodeInput.value = "";
+        renderEngagementUI();
+        renderStatsModal();
+        showToast(`Progress merged! Lv. ${merged.levelInfo.level} · ${merged.exploredCount} games`, "success");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Invalid sync code", "info");
+      }
+    });
+  }
+
   renderHeroBento();
   renderEngagementUI();
   renderShelves();
@@ -782,5 +849,9 @@ document.addEventListener("DOMContentLoaded", () => {
     applyFilter(catParam, "", sortParam || "featured");
   } else if (sortParam && SORT_LABELS[sortParam]) {
     applyFilter("all", "", sortParam);
+  }
+
+  if (window.PreviewEngine) {
+    window.PreviewEngine.refresh();
   }
 });

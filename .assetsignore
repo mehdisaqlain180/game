@@ -7,4 +7,5 @@ package.json
 bun.lock
 metadata.json
 wrangler.jsonc
+worker.js
 .assetsignore

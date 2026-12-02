@@ -188,19 +188,22 @@ function renderMobileBottomNav() {
 
 function renderGameCards(gamesList) {
   return gamesList.map((game) => `
-    <a href="/play.html?game=${escapeHtml(game.slug)}" class="game-cover-card" data-slug="${escapeHtml(game.slug)}" title="Play ${escapeHtml(game.title)}">
-      <img src="/${encodeURI(game.paths.cover)}" alt="${escapeHtml(game.title)} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">${escapeHtml(game.title)}</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=${escapeHtml(game.slug)}" class="game-cover-card" data-slug="${escapeHtml(game.slug)}" title="Play ${escapeHtml(game.title)}">
+        <img src="/${encodeURI(game.paths.cover)}" alt="${escapeHtml(game.title)} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">${escapeHtml(game.title)}</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">${escapeHtml(game.category)} · ${escapeHtml(game.plays)}</span>
+            <span class="cover-card-rating tabular-nums">★ ${escapeHtml(String(game.rating))}</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">${escapeHtml(game.category)} · ${escapeHtml(game.plays)}</span>
-          <span class="cover-card-rating tabular-nums">★ ${escapeHtml(String(game.rating))}</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="${escapeHtml(game.slug)}" title="Quick preview ${escapeHtml(game.title)}" aria-label="Quick preview ${escapeHtml(game.title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   `).join('');
 }
 
@@ -587,6 +590,7 @@ ${renderDocumentHead({
   <script src="/games-data.js"></script>
   <script src="/blog-data.js"></script>
   <script src="/app-core.js"></script>
+  <script src="/previews.js"></script>
   <script src="/genre.js"></script>
 </body>
 </html>`;
@@ -758,6 +762,7 @@ ${renderDocumentHead({
   <script src="/games-data.js"></script>
   <script src="/blog-data.js"></script>
   <script src="/app-core.js"></script>
+  <script src="/previews.js"></script>
   <script src="/genre.js"></script>
 </body>
 </html>`;

@@ -143,8 +143,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("searchInput");
 
   // Populate Game Metadata UI
+  const splashGameIcon = document.getElementById("splashGameIcon");
+  const splashControlHint = document.getElementById("splashControlHint");
   splashGameTitle.textContent = `Loading ${currentGame.title}...`;
   gameSplashOverlay.style.backgroundImage = `url("${currentGame.paths.cover}")`;
+  if (splashGameIcon) {
+    splashGameIcon.src = currentGame.paths.icon;
+    splashGameIcon.alt = `${currentGame.title} icon`;
+  }
+  if (splashControlHint && currentGame.controls) {
+    const touchDevice = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const primaryHint = touchDevice && currentGame.controls.mobile
+      ? currentGame.controls.mobile
+      : (currentGame.controls.movement || currentGame.controls.jump || Object.values(currentGame.controls)[0]);
+    if (primaryHint) {
+      splashControlHint.innerHTML = `<span>${primaryHint}</span>`;
+    }
+  }
   gameDisplayTitle.textContent = currentGame.title;
   gameDisplayTagline.textContent = currentGame.tagline;
   gameThumbIcon.src = currentGame.paths.icon;
@@ -591,20 +606,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (playerRelatedGrid) {
       playerRelatedGrid.innerHTML = related.map(g => `
-        <a href="play.html?game=${g.slug}" class="game-cover-card" title="Play ${g.title}">
-          <img src="${g.paths.cover}" alt="${g.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-          <div class="cover-overlay">
-            <div class="cover-card-header">
-              <img src="${g.paths.icon}" alt="${g.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-              <span class="cover-card-title">${g.title}</span>
+        <div class="game-card-slot">
+          <a href="play.html?game=${g.slug}" class="game-cover-card" data-slug="${g.slug}" title="Play ${g.title}">
+            <img src="${g.paths.cover}" alt="${g.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+            <div class="cover-overlay">
+              <div class="cover-card-header">
+                <img src="${g.paths.icon}" alt="${g.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+                <span class="cover-card-title">${g.title}</span>
+              </div>
+              <div class="cover-card-meta">
+                <span class="cover-card-category">${g.category} · ${g.plays}</span>
+                <span class="cover-card-rating tabular-nums">★ ${g.rating}</span>
+              </div>
             </div>
-            <div class="cover-card-meta">
-              <span class="cover-card-category">${g.category} · ${g.plays}</span>
-              <span class="cover-card-rating tabular-nums">★ ${g.rating}</span>
-            </div>
-          </div>
-        </a>
+          </a>
+          <button type="button" class="card-peek-btn" data-peek-slug="${g.slug}" title="Quick preview ${g.title}" aria-label="Quick preview ${g.title}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+        </div>
       `).join("");
+    }
+    if (window.PreviewEngine) {
+      window.PreviewEngine.refresh();
     }
   }
   renderSidebars();
