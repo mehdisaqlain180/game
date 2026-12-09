@@ -33,7 +33,14 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    const response = await env.ASSETS.fetch(request);
+    let assetRequest = request;
+    if (url.pathname === '/best-free-steam-games-low-end-pc/' || url.pathname === '/best-free-steam-games-low-end-pc') {
+      const assetUrl = new URL(url.toString());
+      assetUrl.pathname = '/best-free-steam-games-low-end-pc.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    }
+
+    const response = await env.ASSETS.fetch(assetRequest);
 
     // Preserve edge canonical / trailing-slash redirects untouched
     if (response.status >= 300 && response.status < 400) {

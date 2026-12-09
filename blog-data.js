@@ -1,6 +1,6 @@
 /**
- * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (39 Articles)
- * 13 Curated SEO Listicles & Roundups + 26 Dedicated Game Strategy Guides
+ * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (40 Articles)
+ * 14 Curated SEO Listicles & Roundups + 26 Dedicated Game Strategy Guides
  * gravitygamez.fun
  */
 
@@ -174,6 +174,190 @@ const BLOG_ARTICLES = [
     followUp: `
       <h2>Start Playing Immediately With Zero Downloads</h2>
       <p>Ready to skip the clutter? Open the <a href="index.html">Gravity Games Catalog</a>, explore dedicated hubs like <a href="/games/action">Action</a>, <a href="/games/arcade">Arcade</a>, and <a href="/games/puzzle">Puzzle</a>, or check out our <a href="games-online-free">2026 Free Browser Gaming Guide</a> for even more recommendations across mobile and desktop.</p>
+    `
+  },
+  {
+    id: "best-free-steam-games-low-end-pc",
+    customUrl: "best-free-steam-games-low-end-pc",
+    gameSlug: "dont-trust-the-floor",
+    title: "15 Best Free Steam Games for Low-End PC in 2026 (Plus Free Browser Games)",
+    category: "FEATURED GUIDE",
+    group: "lists",
+    date: "December 8, 2026",
+    readTime: "7 min read",
+    banner: "Images/best-free-steam-games-low-end-pc-hero.jpg",
+    excerpt: "Discover the best free Steam games for low-end PCs in 2026. Plus, explore free browser games you can play without downloading or installing anything.",
+    meta: "Discover the best free Steam games for low-end PCs in 2026. Plus, explore free browser games you can play without downloading or installing anything.",
+    body: `
+      <p>Not everyone owns an expensive gaming rig. Plenty of players still rely on older laptops, budget desktops, or office PCs with integrated graphics, and they still want to play without spending a cent.</p>
+      <p>The good news is that free PC games in 2026 are better than ever. Steam alone hosts hundreds of free-to-play titles, from competitive fighters to tiny pixel-art puzzlers. The catch is that not every free game is light. Some need tens of gigabytes of storage and a decent graphics card, which can leave an older machine stuttering or unable to install them at all.</p>
+      <p>This guide covers the best free Steam games for low-end PC setups, explains what to watch for, and introduces another option: free browser games that need no big downloads.</p>
+
+      <h2>What Is a Low-End PC?</h2>
+      <p>"Low-end" is a loose term, but most low-end PCs share a few traits:</p>
+      <ul>
+        <li><strong>4GB or 8GB of RAM:</strong> Modern games and background apps compete for memory quickly, and 4GB leaves very little headroom.</li>
+        <li><strong>Integrated graphics:</strong> Chips like Intel UHD or older Intel HD Graphics share system memory instead of having their own video memory, so they struggle with 3D-heavy titles.</li>
+        <li><strong>Older Intel (or AMD) processors:</strong> Dual-core CPUs from several years ago can bottleneck even simple games.</li>
+        <li><strong>Limited storage:</strong> Small SSDs or nearly full hard drives make large installs impractical.</li>
+      </ul>
+      <p>When a game demands more than your hardware can deliver, you see low frame rates, long loading screens, input lag, overheating, or crashes. Choosing games for low-end laptops and desktops that are built for modest hardware is the easiest fix.</p>
+
+      <h2>Best Free Steam Games for Low-End PCs</h2>
+      <p>The games below are popular, free to play, and generally friendlier to modest hardware than the latest 3D blockbusters. They are listed roughly from lightest to heaviest.</p>
+
+      <figure style="margin: 22px 0;">
+        <img src="Images/steam-indie-lightweight-games.jpg" alt="Lightweight 2D platform fighter, vault simulator, pixel survival action, and isometric transport strategy games for low-end PCs" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); border: var(--border-subtle); display: block;" loading="lazy" referrerpolicy="no-referrer">
+      </figure>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table tabular-nums">
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Genre</th>
+              <th>Storage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Brawlhalla</strong></td><td>Fighting</td><td>Low</td></tr>
+            <tr><td><strong>Fallout Shelter</strong></td><td>Simulation</td><td>Low</td></tr>
+            <tr><td><strong>HoloCure</strong></td><td>Action</td><td>Low</td></tr>
+            <tr><td><strong>OpenTTD</strong></td><td>Strategy</td><td>Low</td></tr>
+            <tr><td><strong>Helltaker</strong></td><td>Puzzle</td><td>Low</td></tr>
+            <tr><td><strong>Team Fortress 2</strong></td><td>Multiplayer</td><td>Medium</td></tr>
+            <tr><td><strong>Unturned</strong></td><td>Survival</td><td>Medium</td></tr>
+            <tr><td><strong>Dota 2</strong></td><td>Strategy</td><td>High</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Note:</em> Storage labels are approximate. Sizes change with updates, so always check the system requirements on each game's Steam store page before installing.</p>
+
+      <h3>1. Brawlhalla</h3>
+      <p>A 2D platform fighter with fast, colorful matches and a huge roster of characters. Because it uses 2D art, it runs smoothly on integrated graphics, and its install size is small. It also supports cross-play, so you'll rarely struggle to find a match.</p>
+
+      <h3>2. Fallout Shelter</h3>
+      <p>A charming vault-management sim where you build rooms, manage dwellers, and survive the wasteland. It was designed for mobile devices, so it runs comfortably on weak hardware and is a good pick for slow-paced sessions.</p>
+
+      <h3>3. HoloCure</h3>
+      <p>A free fan-made survivor-style action game with pixel art and addictive upgrade loops. You fight waves of enemies as characters inspired by VTubers. It's tiny, quick to launch, and runs on almost anything.</p>
+
+      <h3>4. OpenTTD</h3>
+      <p>An open-source transport-tycoon-style strategy game where you build railways, roads, and airports to grow a business. The graphics are simple and the file size is small, but the depth is enormous. You can easily lose dozens of hours to it.</p>
+
+      <h3>5. Helltaker</h3>
+      <p>A short, stylish puzzle game about a demon-loving protagonist. Its sliding-block puzzles, sharp art, and great soundtrack make it a perfect low-spec pick, and it won't tax your system.</p>
+
+      <h3>6. Team Fortress 2</h3>
+      <p>A classic team-based shooter with cartoon visuals. It's older and well optimized, and you can lower graphics settings to get acceptable performance on modest machines. It needs more storage than the games above, so make sure you have the free space first.</p>
+
+      <h3>7. Unturned</h3>
+      <p>A blocky survival game in which you scavenge, craft, and fend off zombies, solo or with friends. Its simple visuals keep requirements lower than most survival games, though servers and mods can push performance and storage use up.</p>
+
+      <h3>8. Dota 2</h3>
+      <p>One of the most popular competitive games in the world, and free to play. However, it's included here with a warning: the install size is large and matches can be demanding for older integrated graphics. If your PC is truly low-end, consider it only after lowering settings, and check the current requirements first.</p>
+
+      <h2>Tips for Choosing the Right Game</h2>
+      <ul>
+        <li>Prefer 2D or pixel-art games, which are far less demanding than modern 3D titles.</li>
+        <li>Look for small install sizes on the Steam store page.</li>
+        <li>Read the Minimum system requirements section, and compare your RAM, CPU, and graphics to it.</li>
+        <li>Check recent user reviews for performance complaints.</li>
+        <li>Make sure you're running a 64-bit version of Windows, since recent Steam versions no longer support 32-bit Windows.</li>
+      </ul>
+
+      <h2>Problems With Downloading PC Games</h2>
+      <p>Even free Steam games come with hurdles for low-end PC owners:</p>
+      <ul>
+        <li><strong>Large installation sizes:</strong> A single popular free-to-play game can take tens of gigabytes, which is a lot on a small drive.</li>
+        <li><strong>Limited internet bandwidth:</strong> Slow or capped connections turn a download into an all-day affair, and big patches repeat the pain.</li>
+        <li><strong>Insufficient storage:</strong> Many older laptops ship with 128GB drives or less, and the operating system takes a big share.</li>
+        <li><strong>Hardware compatibility:</strong> Some games simply won't launch on old graphics hardware or unsupported operating systems.</li>
+        <li><strong>Installation and update time:</strong> Even after the download, installing, updating, and compiling shaders can take a long while before you play a single match.</li>
+      </ul>
+      <p>If these sound familiar, there's another route worth considering.</p>
+
+      <h2>Best Alternative: Free Browser Games</h2>
+      <figure style="margin: 22px 0;">
+        <img src="Images/browser-games-instant-play.jpg" alt="Instant browser gaming launching directly without heavy client downloads or storage bottlenecks" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); border: var(--border-subtle); display: block;" loading="lazy" referrerpolicy="no-referrer">
+      </figure>
+      <p>Free browser games run directly inside your web browser. Instead of installing a large game client, you open a page and start playing.</p>
+      <p>The advantages for low-end PC owners are clear:</p>
+      <ul>
+        <li><strong>Play directly inside a browser:</strong> If your browser works, you're most of the way there.</li>
+        <li><strong>No traditional game installation:</strong> Nothing to unpack, patch, or uninstall.</li>
+        <li><strong>No need to download large game files:</strong> Most browser titles load quickly, even on slower connections.</li>
+        <li><strong>Easy access to casual and arcade games:</strong> Puzzle, racing, shooting, and arcade genres are well represented and suit short sessions.</li>
+      </ul>
+      <p>This makes browser gaming an ideal way to enjoy PC games without downloading huge files, and a good source of online games for weak PCs. If you want to see what's out there, you can <a href="online-games-for-free">browse online games for free</a> and start playing in seconds.</p>
+
+      <h2>Try Gravity Gamez &ndash; Free Browser Games</h2>
+      <p>If your computer struggles with demanding Steam games, you can try Gravity Gamez. It offers free browser games that you can launch directly from your browser without traditional game downloads.</p>
+      <p>What you can expect:</p>
+      <ul>
+        <li>Free browser games</li>
+        <li>No large game installations</li>
+        <li>Different game categories</li>
+        <li>Play directly on your PC</li>
+      </ul>
+      <p>It's a simple alternative for players with low-end PCs who want quick access to something fun. If you enjoy challenging, skill-based games, check out this list of the <a href="article.html?id=best-rage-platformer-browser-games">best rage platformer browser games</a> for something that will test your patience.</p>
+      <p>Explore Gravity Gamez: <a href="index.html">gravitygamez.fun</a></p>
+
+      <h2>Steam Games vs Browser Games</h2>
+      <p>Both options have their place. Here's how they compare:</p>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table tabular-nums">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Steam</th>
+              <th>Gravity Gamez</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Game installation</strong></td><td>Usually required</td><td>No traditional installation</td></tr>
+            <tr><td><strong>Storage</strong></td><td>Varies, sometimes large</td><td>Usually lower</td></tr>
+            <tr><td><strong>Browser required</strong></td><td>No</td><td>Yes</td></tr>
+            <tr><td><strong>Free games</strong></td><td>Yes</td><td>Yes</td></tr>
+            <tr><td><strong>High-end PC</strong></td><td>Depends on game</td><td>Depends on game</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Steam is the better choice for deeper, longer games, multiplayer communities, and titles you want to keep in a library. Browser games are better when you want to play right now, have limited storage, or are on a PC that can't handle bigger games.</p>
+      <p>Many players use both: Steam for a few favorite lightweight titles, and a browser site for quick sessions.</p>
+
+      <h2>Tips to Improve Gaming on Low-End PCs</h2>
+      <p>You can squeeze more performance out of an older machine with a few simple habits:</p>
+      <ul>
+        <li><strong>Close unnecessary background applications:</strong> Chat apps, launchers, and extra programs eat RAM and CPU time.</li>
+        <li><strong>Use lower graphics settings:</strong> Reduce resolution, shadows, and effects first. They cost the most performance for the least visual benefit.</li>
+        <li><strong>Keep your browser updated:</strong> Newer versions are faster and handle browser games more efficiently.</li>
+        <li><strong>Avoid opening too many tabs:</strong> Each tab uses memory, which matters a lot on a 4GB system.</li>
+        <li><strong>Check individual game requirements:</strong> A minute spent on the system requirements saves a long download that doesn't work.</li>
+        <li><strong>Free up disk space:</strong> Uninstall games you no longer play and clear temporary files to keep your drive healthy.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>1. Can I play games on a PC with 4GB RAM?</h3>
+      <p>Yes, but you'll need to choose carefully. Lightweight 2D games, puzzle games, older titles, and many browser games run fine on 4GB. Close background apps while playing, and avoid modern 3D games that list 8GB or more as a minimum.</p>
+      <h3>2. What are the best free Steam games for old laptops?</h3>
+      <p>Good options include Brawlhalla, HoloCure, OpenTTD, Helltaker, and Fallout Shelter, all of which have modest requirements. Team Fortress 2 and Unturned can also work if you lower settings and have enough storage.</p>
+      <h3>3. Can I play PC games without downloading them?</h3>
+      <p>Yes. Browser games let you play directly in your web browser without a traditional installation. That makes them useful when you have limited storage or a slow connection. You can find a wide selection of <a href="online-games-for-free">free online games</a> that load right in your browser.</p>
+      <h3>4. Are browser games free?</h3>
+      <p>Many are. Sites like Gravity Gamez offer free browser games. Some titles elsewhere may include optional ads or in-game purchases, so check each game and site.</p>
+      <h3>5. Do browser games require a dedicated graphics card?</h3>
+      <p>Usually not. Most casual and arcade browser games run fine on integrated graphics. More advanced 3D browser games can still be demanding, so performance depends on the specific game.</p>
+      <h3>6. Is Gravity Gamez free?</h3>
+      <p>Yes, Gravity Gamez offers free browser games you can play without traditional downloads.</p>
+      <h3>7. Can I play Gravity Gamez on a laptop?</h3>
+      <p>Yes. You can play it on a laptop through your web browser, as long as your browser is up to date and your device can handle the specific game you choose.</p>
+    `,
+    followUp: `
+      <h2>Conclusion</h2>
+      <p>You don't need a powerful PC to have a great time gaming. On Steam, lightweight picks like Brawlhalla, HoloCure, OpenTTD, Helltaker, and Fallout Shelter deliver plenty of fun on modest hardware, while Team Fortress 2 and Unturned work well with some tweaks. Heavier titles like Dota 2 are possible but demand more from your system.</p>
+      <p>If big downloads, slow internet, or limited storage keep getting in your way, free browser games are a practical alternative. A site like Gravity Gamez lets you jump into a game in seconds with nothing to install. Whether you want something relaxed or a tougher challenge like the <a href="article.html?id=best-rage-platformer-browser-games">best rage platformer browser games</a>, there's something to play on almost any PC.</p>
+      <p>Start with a couple of the Steam games above, keep a browser option handy for quick sessions, and enjoy gaming on the PC you already own.</p>
     `
   },
   {
