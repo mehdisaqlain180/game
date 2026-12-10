@@ -709,6 +709,34 @@ const GAMES_DATA = [
       banner: "neon-dojo-slicer/cover.jpg",
       cover: "neon-dojo-slicer/banner.jpg"
     }
+  },
+  {
+    slug: "world-club-arcade-football",
+    folder: "world-club-arcade-football",
+    title: "World Club Arcade Football",
+    tagline: "Fast 5v5 arcade football featuring 10 world clubs, charged power shots & landscape touch controls.",
+    category: "Arcade",
+    badge: "5v5 Clubs",
+    featured: false,
+    trending: true,
+    rating: 4.8,
+    plays: "114K",
+    dailyMission: "Win a full 5v5 match on Pro or World Class difficulty and log a clean sheet.",
+    tags: ["Arcade", "Sports", "Football", "Physics", "Casual", "Action", "High Score"],
+    description: "World Club Arcade Football delivers rapid 5v5 pitch action across the world's 10 biggest clubs—including Real Madrid, Manchester City, FC Barcelona, Liverpool, Bayern Munich, Arsenal, PSG, Inter Milan, Manchester United, and Chelsea. Built for instant browser kickoffs with Amateur, Pro, and World Class AI tiers plus selectable 45s, 60s, and 90s halves, every fixture drops you straight onto the turf where crisp one-two passing, timed slide tackles, and charged far-post strikes decide matches in minutes.\n\nSmart build-up and shot timing rule the pitch. While holding possession, tap E, J, or Z (or PASS on touch) to snap diagonal passes toward open teammates with automatic receiver switching, or hold Spacebar, K, or Enter (or SHOOT) to charge the shot-power ring around your striker before aiming into the top or bottom corner with your movement keys.\n\nOff the ball, holding E/PRESS triggers active teammate pressing toward the ball carrier, while timing a clean slide tackle on the ball intercepts dangerous counter-attacks. A built-in Offline Career Record tracks your matches played, wins, draws, and goals scored locally in your browser.\n\nPlay smoothly on desktop keyboards or mobile phones held in landscape orientation with dual-thumb analog joystick, SPRINT, PASS/PRESS, and SHOOT/TACKLE touch pads—zero downloads or sign-ins required.",
+    controls: {
+      movement: "W, A, S, D or Arrow Keys to Move and Aim (auto-switches nearest player)",
+      pass: "E, J, or Z to Pass (on ball) or Auto-Press (off ball)",
+      shoot: "Hold Spacebar, K, or Enter to charge Shot, or tap to Slide Tackle",
+      sprint: "Hold Shift, L, or C to Sprint · P or Esc to Pause",
+      mobile: "Landscape dual-thumb analog stick with PASS/PRESS, SHOOT/TACKLE & SPRINT"
+    },
+    paths: {
+      game: "world-club-arcade-football/index.html",
+      icon: "world-club-arcade-football/icon.jpg",
+      banner: "world-club-arcade-football/cover.jpg",
+      cover: "world-club-arcade-football/banner.jpg"
+    }
   }
 ];
 

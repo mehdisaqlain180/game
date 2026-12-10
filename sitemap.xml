@@ -150,7 +150,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Game Pages (26 Games) -->
+  <!-- Game Pages (27 Games) -->
   <url>
     <loc>https://gravitygamez.fun/play.html?game=dont-trust-the-floor</loc>
     <lastmod>2026-11-27</lastmod>
@@ -307,8 +307,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://gravitygamez.fun/play.html?game=world-club-arcade-football</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 
-  <!-- Game Blog Guides (26 Guides) -->
+  <!-- Game Blog Guides (27 Guides) -->
   <url>
     <loc>https://gravitygamez.fun/article.html?id=dont-trust-the-floor-guide</loc>
     <lastmod>2026-11-27</lastmod>
@@ -462,6 +468,12 @@
   <url>
     <loc>https://gravitygamez.fun/article.html?id=neon-dojo-slicer-guide</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gravitygamez.fun/article.html?id=world-club-arcade-football-guide</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
