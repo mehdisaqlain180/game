@@ -38,6 +38,10 @@ export default {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/best-free-steam-games-low-end-pc.html';
       assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/cookies/' || url.pathname === '/cookies') {
+      const assetUrl = new URL(url.toString());
+      assetUrl.pathname = '/cookies.html';
+      assetRequest = new Request(assetUrl.toString(), request);
     }
 
     const response = await env.ASSETS.fetch(assetRequest);

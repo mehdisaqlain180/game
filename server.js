@@ -130,6 +130,11 @@ app.get(['/best-free-steam-games-low-end-pc', '/best-free-steam-games-low-end-pc
   res.sendFile(path.join(__dirname, 'best-free-steam-games-low-end-pc.html'));
 });
 
+app.get(['/cookies', '/cookies/'], (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'cookies.html'));
+});
+
 app.use(
   express.static(__dirname, {
     extensions: ['html'],

@@ -10,7 +10,8 @@ const STORAGE_KEYS = {
   THEATER_MODE: "gravity_theater_pref_v1",
   ENGAGEMENT: "gravity_engagement_v1",
   BGM_ENABLED: "gravity_bgm_enabled_v1",
-  BGM_TIME: "gravity_bgm_time_v1"
+  BGM_TIME: "gravity_bgm_time_v1",
+  COOKIE_CONSENT: "gravity_cookie_consent_v1"
 };
 
 const LEVEL_RANKS = [
@@ -1166,10 +1167,319 @@ const BgMusic = {
 };
 
 /**
+ * Cookie Consent Banner, Preferences Modal & Google Consent Mode v2 Controller
+ */
+const CookieConsent = {
+  _bannerEl: null,
+  _modalEl: null,
+  _initialized: false,
+
+  getPreferences() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.COOKIE_CONSENT);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.version === 1) {
+        return {
+          version: 1,
+          necessary: true,
+          analytics: Boolean(parsed.analytics),
+          advertising: Boolean(parsed.advertising),
+          updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : null
+        };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
+  hasSavedChoice() {
+    return Boolean(this.getPreferences());
+  },
+
+  applyGoogleConsent(prefs) {
+    const analytics = Boolean(prefs && prefs.analytics);
+    const advertising = Boolean(prefs && prefs.advertising);
+    const consentState = {
+      ad_storage: advertising ? "granted" : "denied",
+      ad_user_data: advertising ? "granted" : "denied",
+      ad_personalization: advertising ? "granted" : "denied",
+      analytics_storage: analytics ? "granted" : "denied",
+      functionality_storage: "granted",
+      personalization_storage: "granted",
+      security_storage: "granted"
+    };
+
+    if (typeof window.gtag === "function") {
+      try {
+        window.gtag("consent", "update", consentState);
+      } catch {
+        // Ignore gtag error
+      }
+    }
+
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: "gravity_cookie_consent_updated",
+        cookie_consent_analytics: analytics,
+        cookie_consent_advertising: advertising
+      });
+    }
+  },
+
+  savePreferences(prefs, { silent = false } = {}) {
+    const normalized = {
+      version: 1,
+      necessary: true,
+      analytics: Boolean(prefs && prefs.analytics),
+      advertising: Boolean(prefs && prefs.advertising),
+      updatedAt: new Date().toISOString()
+    };
+
+    try {
+      localStorage.setItem(STORAGE_KEYS.COOKIE_CONSENT, JSON.stringify(normalized));
+    } catch (e) {
+      console.warn("Cookie consent storage error", e);
+    }
+
+    this.applyGoogleConsent(normalized);
+    this.hideBanner();
+    this.closeModal();
+    this._syncModalToggles(normalized);
+
+    window.dispatchEvent(new CustomEvent("cookie-consent-updated", { detail: normalized }));
+
+    if (!silent) {
+      showToast("Cookie preferences saved", "success");
+    }
+    return normalized;
+  },
+
+  acceptAll(options) {
+    if (window.ArcadeAudio) ArcadeAudio.playClick();
+    return this.savePreferences({ analytics: true, advertising: true }, options);
+  },
+
+  rejectOptional(options) {
+    if (window.ArcadeAudio) ArcadeAudio.playClick();
+    return this.savePreferences({ analytics: false, advertising: false }, options);
+  },
+
+  _ensureBanner() {
+    if (this._bannerEl && document.body.contains(this._bannerEl)) return this._bannerEl;
+    let banner = document.getElementById("cookieConsentBanner");
+    if (!banner) {
+      banner = document.createElement("aside");
+      banner.id = "cookieConsentBanner";
+      banner.className = "cookie-banner hidden";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-label", "Cookie consent");
+      banner.setAttribute("aria-live", "polite");
+      banner.innerHTML = `
+        <div class="cookie-banner-copy">
+          <div class="cookie-banner-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+              <path d="M8.5 8.5v.01"></path>
+              <path d="M16 15.5v.01"></path>
+              <path d="M12 12v.01"></path>
+              <path d="M11 17v.01"></path>
+              <path d="M7 14v.01"></path>
+            </svg>
+          </div>
+          <div class="cookie-banner-text">
+            <h2 class="cookie-banner-title">Cookie &amp; Storage Preferences</h2>
+            <p class="cookie-banner-desc">
+              Gravity Games uses essential local storage to keep your favorites, XP, and streaks saved without an account, plus optional analytics and advertising cookies. Read our <a href="/cookies.html">Cookie Policy</a>.
+            </p>
+          </div>
+        </div>
+        <div class="cookie-banner-actions">
+          <button type="button" class="cookie-btn cookie-btn-ghost" id="btnCookieCustomize">Customize</button>
+          <button type="button" class="cookie-btn cookie-btn-secondary" id="btnCookieReject">Reject Optional</button>
+          <button type="button" class="cookie-btn cookie-btn-primary" id="btnCookieAccept">Accept All</button>
+        </div>
+      `;
+      document.body.appendChild(banner);
+
+      banner.querySelector("#btnCookieAccept").addEventListener("click", () => this.acceptAll());
+      banner.querySelector("#btnCookieReject").addEventListener("click", () => this.rejectOptional());
+      banner.querySelector("#btnCookieCustomize").addEventListener("click", () => {
+        if (window.ArcadeAudio) ArcadeAudio.playClick();
+        this.openModal();
+      });
+    }
+    this._bannerEl = banner;
+    return banner;
+  },
+
+  _ensureModal() {
+    if (this._modalEl && document.body.contains(this._modalEl)) return this._modalEl;
+    let backdrop = document.getElementById("cookiePrefsModalBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "cookiePrefsModalBackdrop";
+      backdrop.className = "cookie-modal-backdrop hidden";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.setAttribute("aria-labelledby", "cookiePrefsTitle");
+      backdrop.innerHTML = `
+        <div class="cookie-modal">
+          <div class="cookie-modal-header">
+            <div>
+              <h2 class="cookie-modal-title" id="cookiePrefsTitle">Manage Cookie Preferences</h2>
+              <p class="cookie-modal-subtitle">Choose which optional cookies and storage categories are active while you play on Gravity Games.</p>
+            </div>
+            <button type="button" class="cookie-modal-close" id="btnCloseCookieModal" aria-label="Close cookie preferences">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="cookie-prefs-list">
+            <div class="cookie-pref-item">
+              <div class="cookie-pref-info">
+                <div class="cookie-pref-heading">
+                  <span>Strictly Necessary Storage</span>
+                  <span class="cookie-pref-status">Always Active</span>
+                </div>
+                <p class="cookie-pref-desc">Required for Zero-Auth local saves including Favorites, Recently Played, Theater Mode, SFX/Music state, and remembering your consent choice.</p>
+              </div>
+              <label class="cookie-switch" aria-label="Strictly Necessary Storage Always Active">
+                <input type="checkbox" checked disabled>
+                <span class="cookie-slider"></span>
+              </label>
+            </div>
+
+            <div class="cookie-pref-item">
+              <div class="cookie-pref-info">
+                <div class="cookie-pref-heading">
+                  <span>Analytics &amp; Performance</span>
+                </div>
+                <p class="cookie-pref-desc">Helps us measure which games load fastest and which genres players enjoy most via anonymous Google Tag Manager telemetry.</p>
+              </div>
+              <label class="cookie-switch" aria-label="Toggle Analytics and Performance cookies">
+                <input type="checkbox" id="cookieModalAnalyticsToggle">
+                <span class="cookie-slider"></span>
+              </label>
+            </div>
+
+            <div class="cookie-pref-item">
+              <div class="cookie-pref-info">
+                <div class="cookie-pref-heading">
+                  <span>Advertising &amp; Personalization</span>
+                </div>
+                <p class="cookie-pref-desc">Allows Google AdSense and partners to serve relevant ads that keep all 27+ browser games free to play without subscriptions.</p>
+              </div>
+              <label class="cookie-switch" aria-label="Toggle Advertising and Personalization cookies">
+                <input type="checkbox" id="cookieModalAdToggle">
+                <span class="cookie-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="cookie-modal-footer">
+            <a href="/cookies.html" class="cookie-policy-link">Read Full Cookie Policy &rarr;</a>
+            <div class="cookie-modal-actions">
+              <button type="button" class="cookie-btn cookie-btn-ghost" id="btnCookieModalReject">Reject Optional</button>
+              <button type="button" class="cookie-btn cookie-btn-secondary" id="btnCookieModalSave">Save Choices</button>
+              <button type="button" class="cookie-btn cookie-btn-primary" id="btnCookieModalAccept">Accept All</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) this.closeModal();
+      });
+      backdrop.querySelector("#btnCloseCookieModal").addEventListener("click", () => this.closeModal());
+      backdrop.querySelector("#btnCookieModalReject").addEventListener("click", () => this.rejectOptional());
+      backdrop.querySelector("#btnCookieModalAccept").addEventListener("click", () => this.acceptAll());
+      backdrop.querySelector("#btnCookieModalSave").addEventListener("click", () => {
+        if (window.ArcadeAudio) ArcadeAudio.playClick();
+        const analyticsEl = backdrop.querySelector("#cookieModalAnalyticsToggle");
+        const adEl = backdrop.querySelector("#cookieModalAdToggle");
+        this.savePreferences({
+          analytics: Boolean(analyticsEl && analyticsEl.checked),
+          advertising: Boolean(adEl && adEl.checked)
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !backdrop.classList.contains("hidden")) {
+          this.closeModal();
+        }
+      });
+    }
+    this._modalEl = backdrop;
+    return backdrop;
+  },
+
+  _syncModalToggles(prefs) {
+    const backdrop = this._modalEl || document.getElementById("cookiePrefsModalBackdrop");
+    if (!backdrop) return;
+    const current = prefs || this.getPreferences() || { analytics: true, advertising: true };
+    const analyticsEl = backdrop.querySelector("#cookieModalAnalyticsToggle");
+    const adEl = backdrop.querySelector("#cookieModalAdToggle");
+    if (analyticsEl) analyticsEl.checked = Boolean(current.analytics);
+    if (adEl) adEl.checked = Boolean(current.advertising);
+  },
+
+  showBanner() {
+    const banner = this._ensureBanner();
+    banner.classList.remove("hidden");
+  },
+
+  hideBanner() {
+    if (this._bannerEl) {
+      this._bannerEl.classList.add("hidden");
+    }
+  },
+
+  openModal() {
+    const backdrop = this._ensureModal();
+    this._syncModalToggles(this.getPreferences() || { analytics: true, advertising: true });
+    backdrop.classList.remove("hidden");
+  },
+
+  closeModal() {
+    if (this._modalEl) {
+      this._modalEl.classList.add("hidden");
+    }
+  },
+
+  init() {
+    if (this._initialized) return;
+    this._initialized = true;
+
+    const saved = this.getPreferences();
+    if (saved) {
+      this.applyGoogleConsent(saved);
+    } else {
+      this.showBanner();
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target && e.target.closest ? e.target.closest(".js-open-cookie-prefs") : null;
+      if (trigger) {
+        e.preventDefault();
+        if (window.ArcadeAudio) ArcadeAudio.playClick();
+        this.openModal();
+      }
+    });
+  }
+};
+
+/**
  * Global Header & Keyboard Interactions
  */
 document.addEventListener("DOMContentLoaded", () => {
   BgMusic.init();
+  CookieConsent.init();
 
   document.querySelectorAll(".js-random-game").forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -1209,6 +1519,7 @@ if (typeof window !== "undefined") {
   window.ACHIEVEMENTS_CATALOG = ACHIEVEMENTS_CATALOG;
   window.ArcadeAudio = ArcadeAudio;
   window.BgMusic = BgMusic;
+  window.CookieConsent = CookieConsent;
   window.AppState = AppState;
   window.showToast = showToast;
   window.launchRandomGame = launchRandomGame;
