@@ -63,6 +63,8 @@ export default {
       headers.set('Content-Type', 'application/manifest+json; charset=utf-8');
     } else if (pathname.endsWith('.json') || currentCt.startsWith('application/json')) {
       headers.set('Content-Type', 'application/json; charset=utf-8');
+    } else if (pathname.endsWith('.txt') || currentCt.startsWith('text/plain')) {
+      headers.set('Content-Type', 'text/plain; charset=utf-8');
     } else if (!currentCt && (pathname === '/' || pathname.endsWith('/') || pathname.endsWith('.html'))) {
       headers.set('Content-Type', 'text/html; charset=utf-8');
     }
