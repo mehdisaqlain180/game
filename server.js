@@ -125,6 +125,16 @@ app.get(['/article', '/article.html'], (req, res) => {
   res.send(html);
 });
 
+app.get(['/games-to-play-with-friends', '/games-to-play-with-friends/'], (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'games-to-play-with-friends.html'));
+});
+
+app.get(['/fifa-world-cup-games', '/fifa-world-cup-games/'], (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'fifa-world-cup-games.html'));
+});
+
 app.get(['/best-free-steam-games-low-end-pc', '/best-free-steam-games-low-end-pc/'], (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.sendFile(path.join(__dirname, 'best-free-steam-games-low-end-pc.html'));

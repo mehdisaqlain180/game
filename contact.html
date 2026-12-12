@@ -76,34 +76,36 @@
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 10px;">
           <div class="control-item-badge">
             <span class="control-key-label">General &amp; Support</span>
-            <span class="control-key-desc">support@gravitygamez.fun</span>
+            <a href="mailto:mehdisaqlain180@gmail.com" class="control-key-desc" style="color:var(--accent-action); text-decoration:none;">mehdisaqlain180@gmail.com</a>
           </div>
           <div class="control-item-badge">
             <span class="control-key-label">Game Developers &amp; Submissions</span>
-            <span class="control-key-desc">dev@gravitygamez.fun</span>
+            <a href="mailto:mehdisaqlain180@gmail.com" class="control-key-desc" style="color:var(--accent-action); text-decoration:none;">mehdisaqlain180@gmail.com</a>
           </div>
         </div>
 
         <!-- Contact Form -->
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form" id="contactForm" action="https://formsubmit.co/mehdisaqlain180@gmail.com" method="POST">
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <div class="form-group">
             <label for="contactName" class="form-label">Your Name</label>
-            <input type="text" id="contactName" class="form-input" placeholder="e.g. Alex Mercer" required>
+            <input type="text" id="contactName" name="name" class="form-input" placeholder="e.g. Alex Mercer" required>
           </div>
 
           <div class="form-group">
             <label for="contactEmail" class="form-label">Your Email</label>
-            <input type="email" id="contactEmail" class="form-input" placeholder="alex@example.com" required>
+            <input type="email" id="contactEmail" name="email" class="form-input" placeholder="alex@example.com" required>
           </div>
 
           <div class="form-group">
             <label for="contactSubject" class="form-label">Subject</label>
-            <input type="text" id="contactSubject" class="form-input" placeholder="Feedback, bug report, or business inquiry" required>
+            <input type="text" id="contactSubject" name="subject" class="form-input" placeholder="Feedback, bug report, or business inquiry" required>
           </div>
 
           <div class="form-group">
             <label for="contactMessage" class="form-label">Message</label>
-            <textarea id="contactMessage" class="form-textarea" placeholder="Tell us what's on your mind..." required></textarea>
+            <textarea id="contactMessage" name="message" class="form-textarea" placeholder="Tell us what's on your mind..." required></textarea>
           </div>
 
           <button type="submit" class="btn-submit" id="btnSubmitContact">
@@ -112,7 +114,17 @@
         </form>
 
         <div id="contactSuccessMsg" class="hidden" style="background: rgba(184, 255, 54, 0.1); border: 1px solid var(--accent-action); border-radius: var(--radius-sm); padding: 16px; color: #FFFFFF; font-size: 0.9rem;">
-          <strong style="color: var(--accent-action);">Thank you!</strong> Your message has been received. Our team will get back to you shortly.
+          <strong style="color: var(--accent-action);">Thank you!</strong> Your message has been sent to <code>mehdisaqlain180@gmail.com</code>. Our team will reply shortly.
+        </div>
+
+        <div id="contactFallbackBox" class="hidden" style="background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.55); border-radius: var(--radius-sm); padding: 16px; color: #FFFFFF; font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
+          <div>
+            <strong style="color: #FFD233;">Direct Email Delivery:</strong> Automated delivery could not reach the mail relay from this browser. Click below to send your pre-filled message directly to <code>mehdisaqlain180@gmail.com</code>.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a id="contactMailtoLink" href="mailto:mehdisaqlain180@gmail.com" class="cookie-btn cookie-btn-primary" style="text-decoration: none;">Open Email App</a>
+            <button type="button" id="btnRetryContact" class="cookie-btn cookie-btn-ghost">Try Again</button>
+          </div>
         </div>
       </div>
     </main>
@@ -216,21 +228,83 @@
   <script src="app-core.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const TARGET_EMAIL = "mehdisaqlain180@gmail.com";
       const form = document.getElementById("contactForm");
       const successMsg = document.getElementById("contactSuccessMsg");
+      const fallbackBox = document.getElementById("contactFallbackBox");
+      const mailtoLink = document.getElementById("contactMailtoLink");
+      const btnRetry = document.getElementById("btnRetryContact");
       const btnSubmit = document.getElementById("btnSubmitContact");
 
+      if (btnRetry && form && fallbackBox) {
+        btnRetry.addEventListener("click", () => {
+          fallbackBox.classList.add("hidden");
+          form.classList.remove("hidden");
+        });
+      }
+
       if (form) {
-        form.addEventListener("submit", (e) => {
+        form.addEventListener("submit", async (e) => {
           e.preventDefault();
+          const name = (document.getElementById("contactName")?.value || "").trim();
+          const email = (document.getElementById("contactEmail")?.value || "").trim();
+          const subject = (document.getElementById("contactSubject")?.value || "").trim();
+          const message = (document.getElementById("contactMessage")?.value || "").trim();
+          const honey = (form.querySelector('input[name="_honey"]')?.value || "").trim();
+          if (honey) return;
+
           btnSubmit.disabled = true;
           btnSubmit.textContent = "Sending...";
+          if (fallbackBox) fallbackBox.classList.add("hidden");
 
-          setTimeout(() => {
+          const bodyLines = [
+            `Name: ${name}`,
+            `From Email: ${email}`,
+            `Page: ${window.location.href}`,
+            "",
+            message
+          ].join("\n");
+
+          if (mailtoLink) {
+            mailtoLink.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(`[Gravity Games] ${subject || "Contact Form"}`)}&body=${encodeURIComponent(bodyLines)}`;
+          }
+
+          try {
+            const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                name,
+                email,
+                _replyto: email,
+                _subject: `[Gravity Games] ${subject || "Contact Form Inquiry"}`,
+                message,
+                _template: "table"
+              })
+            });
+
+            const result = await response.json().catch(() => null);
+            if (!response.ok || !result || result.success === false || result.success === "false") {
+              throw new Error((result && result.message) || "Submission failed");
+            }
+
             form.classList.add("hidden");
             successMsg.classList.remove("hidden");
-            showToast("Your message was sent successfully!", "success");
-          }, 500);
+            form.reset();
+            showToast(`Message sent to ${TARGET_EMAIL}`, "success");
+          } catch (err) {
+            console.warn("Form relay fallback triggered:", err);
+            if (fallbackBox) {
+              fallbackBox.classList.remove("hidden");
+            }
+            showToast("Use Open Email App to finish sending your message", "info");
+          } finally {
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = "Send Message";
+          }
         });
       }
     });

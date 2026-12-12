@@ -8,4 +8,5 @@ bun.lock
 metadata.json
 wrangler.jsonc
 worker.js
+src
 .assetsignore

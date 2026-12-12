@@ -34,7 +34,15 @@ export default {
     }
 
     let assetRequest = request;
-    if (url.pathname === '/best-free-steam-games-low-end-pc/' || url.pathname === '/best-free-steam-games-low-end-pc') {
+    if (url.pathname === '/games-to-play-with-friends/' || url.pathname === '/games-to-play-with-friends') {
+      const assetUrl = new URL(url.toString());
+      assetUrl.pathname = '/games-to-play-with-friends.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/fifa-world-cup-games/' || url.pathname === '/fifa-world-cup-games') {
+      const assetUrl = new URL(url.toString());
+      assetUrl.pathname = '/fifa-world-cup-games.html';
+      assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/best-free-steam-games-low-end-pc/' || url.pathname === '/best-free-steam-games-low-end-pc') {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/best-free-steam-games-low-end-pc.html';
       assetRequest = new Request(assetUrl.toString(), request);
