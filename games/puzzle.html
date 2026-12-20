@@ -45,7 +45,7 @@
   <header class="site-header">
     <div class="brand-group">
       <a href="/index.html" class="brand-link" title="Gravity Games Home">
-        <img src="/logo.png" alt="Gravity Games" class="brand-logo-img">
+        <img src="/logo.png" alt="Gravity Games" class="brand-logo-img" width="480" height="125">
       </a>
     </div>
 
@@ -55,7 +55,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="Search all 26 games..." autocomplete="off" aria-label="Search games">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search all 27 games..." autocomplete="off" aria-label="Search games">
         <span class="search-shortcut" aria-hidden="true">/</span>
       </div>
     </div>
@@ -105,7 +105,7 @@
 
       <div class="genre-switcher-strip">
         <nav class="genre-switcher-links" aria-label="Browse genres">
-          <a href="/index.html" class="filter-pill">All 26 Games</a>
+          <a href="/index.html" class="filter-pill">All 27 Games</a>
           <a href="/games/action" class="filter-pill">Action</a><a href="/games/arcade" class="filter-pill">Arcade</a><a href="/games/puzzle" class="filter-pill active">Puzzle</a><a href="/games/skill" class="filter-pill">Skill</a><a href="/games/adventure" class="filter-pill">Adventure</a>
         </nav>
 
@@ -120,117 +120,141 @@
       <section aria-label="Puzzle catalog">
         <div class="covers-grid" id="genreGamesGrid" data-genre="puzzle">
           
-    <a href="/play.html?game=obsidian-chess" class="game-cover-card" data-slug="obsidian-chess" title="Play Obsidian Chess">
-      <img src="/Obsidian-Chess/cover.jpg" alt="Obsidian Chess cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/Obsidian-Chess/icon.jpg" alt="Obsidian Chess icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Obsidian Chess</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=obsidian-chess" class="game-cover-card" data-slug="obsidian-chess" title="Play Obsidian Chess">
+        <img src="/Obsidian-Chess/cover.jpg" alt="Obsidian Chess cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/Obsidian-Chess/icon.jpg" alt="Obsidian Chess icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Obsidian Chess</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 135K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.9</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 135K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.9</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="obsidian-chess" title="Quick preview Obsidian Chess" aria-label="Quick preview Obsidian Chess"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=connect-four" class="game-cover-card" data-slug="connect-four" title="Play Connect Four">
-      <img src="/Connect-Four/cover.jpg" alt="Connect Four cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/Connect-Four/icon.jpg" alt="Connect Four icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Connect Four</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=connect-four" class="game-cover-card" data-slug="connect-four" title="Play Connect Four">
+        <img src="/Connect-Four/cover.jpg" alt="Connect Four cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/Connect-Four/icon.jpg" alt="Connect Four icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Connect Four</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 103K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.8</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 103K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.8</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="connect-four" title="Quick preview Connect Four" aria-label="Quick preview Connect Four"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=neon-grid-tic-tac-toe" class="game-cover-card" data-slug="neon-grid-tic-tac-toe" title="Play Neon Grid Tic-Tac-Toe">
-      <img src="/Neon-Grid-Tic-Tac-Toe/cover.jpg" alt="Neon Grid Tic-Tac-Toe cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/Neon-Grid-Tic-Tac-Toe/icon.jpg" alt="Neon Grid Tic-Tac-Toe icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Neon Grid Tic-Tac-Toe</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=neon-grid-tic-tac-toe" class="game-cover-card" data-slug="neon-grid-tic-tac-toe" title="Play Neon Grid Tic-Tac-Toe">
+        <img src="/Neon-Grid-Tic-Tac-Toe/cover.jpg" alt="Neon Grid Tic-Tac-Toe cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/Neon-Grid-Tic-Tac-Toe/icon.jpg" alt="Neon Grid Tic-Tac-Toe icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Neon Grid Tic-Tac-Toe</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 82K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.6</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 82K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.6</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="neon-grid-tic-tac-toe" title="Quick preview Neon Grid Tic-Tac-Toe" aria-label="Quick preview Neon Grid Tic-Tac-Toe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=2048-neon-arcade" class="game-cover-card" data-slug="2048-neon-arcade" title="Play 2048 Neon Arcade">
-      <img src="/2048-neon-arcade/banner.jpg" alt="2048 Neon Arcade cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/2048-neon-arcade/icon.jpg" alt="2048 Neon Arcade icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">2048 Neon Arcade</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=2048-neon-arcade" class="game-cover-card" data-slug="2048-neon-arcade" title="Play 2048 Neon Arcade">
+        <img src="/2048-neon-arcade/banner.jpg" alt="2048 Neon Arcade cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/2048-neon-arcade/icon.jpg" alt="2048 Neon Arcade icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">2048 Neon Arcade</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 148K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.8</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 148K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.8</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="2048-neon-arcade" title="Quick preview 2048 Neon Arcade" aria-label="Quick preview 2048 Neon Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=carrom-club" class="game-cover-card" data-slug="carrom-club" title="Play Carrom Club">
-      <img src="/carrom-club/banner.jpg" alt="Carrom Club cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/carrom-club/icon.jpg" alt="Carrom Club icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Carrom Club</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=carrom-club" class="game-cover-card" data-slug="carrom-club" title="Play Carrom Club">
+        <img src="/carrom-club/banner.jpg" alt="Carrom Club cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/carrom-club/icon.jpg" alt="Carrom Club icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Carrom Club</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 129K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.8</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 129K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.8</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="carrom-club" title="Quick preview Carrom Club" aria-label="Quick preview Carrom Club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=fruit-merger" class="game-cover-card" data-slug="fruit-merger" title="Play Fruit Merger">
-      <img src="/fruit-merger/banner.jpg" alt="Fruit Merger cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/fruit-merger/icon.jpg" alt="Fruit Merger icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Fruit Merger</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=fruit-merger" class="game-cover-card" data-slug="fruit-merger" title="Play Fruit Merger">
+        <img src="/fruit-merger/banner.jpg" alt="Fruit Merger cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/fruit-merger/icon.jpg" alt="Fruit Merger icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Fruit Merger</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 172K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.9</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 172K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.9</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="fruit-merger" title="Quick preview Fruit Merger" aria-label="Quick preview Fruit Merger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=ludo" class="game-cover-card" data-slug="ludo" title="Play Ludo Arcade">
-      <img src="/ludo/banner.jpg" alt="Ludo Arcade cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/ludo/icon.jpg" alt="Ludo Arcade icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Ludo Arcade</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=ludo" class="game-cover-card" data-slug="ludo" title="Play Ludo Arcade">
+        <img src="/ludo/banner.jpg" alt="Ludo Arcade cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/ludo/icon.jpg" alt="Ludo Arcade icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Ludo Arcade</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 136K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.7</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 136K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.7</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="ludo" title="Quick preview Ludo Arcade" aria-label="Quick preview Ludo Arcade"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
-    <a href="/play.html?game=water-color-sort" class="game-cover-card" data-slug="water-color-sort" title="Play Water Color Sort">
-      <img src="/Water-Color-Sort/cover.jpg" alt="Water Color Sort cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
-      <div class="cover-overlay">
-        <div class="cover-card-header">
-          <img src="/Water-Color-Sort/icon.jpg" alt="Water Color Sort icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
-          <span class="cover-card-title">Water Color Sort</span>
+    <div class="game-card-slot">
+      <a href="/play.html?game=water-color-sort" class="game-cover-card" data-slug="water-color-sort" title="Play Water Color Sort">
+        <img src="/Water-Color-Sort/cover.jpg" alt="Water Color Sort cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="/Water-Color-Sort/icon.jpg" alt="Water Color Sort icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">Water Color Sort</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">Puzzle · 118K</span>
+            <span class="cover-card-rating tabular-nums">★ 4.7</span>
+          </div>
         </div>
-        <div class="cover-card-meta">
-          <span class="cover-card-category">Puzzle · 118K</span>
-          <span class="cover-card-rating tabular-nums">★ 4.7</span>
-        </div>
-      </div>
-    </a>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="water-color-sort" title="Quick preview Water Color Sort" aria-label="Quick preview Water Color Sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
   
         </div>
       </section>
@@ -243,7 +267,7 @@
           <a href="/tags/" class="section-meta-link">View all tags &rarr;</a>
         </div>
         <nav class="tag-hub-strip" aria-label="Curated game tag hubs">
-          <a href="/tags/platformer" class="tag-hub-link"><span>#Platformer</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/rage" class="tag-hub-link"><span>#Rage</span><span class="tag-hub-count tabular-nums">4</span></a><a href="/tags/3d" class="tag-hub-link"><span>#3D &amp; WebGL</span><span class="tag-hub-count tabular-nums">4</span></a><a href="/tags/physics" class="tag-hub-link"><span>#Physics</span><span class="tag-hub-count tabular-nums">6</span></a><a href="/tags/multiplayer" class="tag-hub-link"><span>#Multiplayer</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/one-button" class="tag-hub-link"><span>#One Button</span><span class="tag-hub-count tabular-nums">2</span></a><a href="/tags/strategy" class="tag-hub-link"><span>#Strategy &amp; Board</span><span class="tag-hub-count tabular-nums">6</span></a><a href="/tags/troll" class="tag-hub-link"><span>#Troll &amp; Deceptive</span><span class="tag-hub-count tabular-nums">3</span></a><a href="/tags/gravity" class="tag-hub-link"><span>#Gravity &amp; Runner</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/casual" class="tag-hub-link"><span>#Casual &amp; Creative</span><span class="tag-hub-count tabular-nums">10</span></a>
+          <a href="/tags/platformer" class="tag-hub-link"><span>#Platformer</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/rage" class="tag-hub-link"><span>#Rage</span><span class="tag-hub-count tabular-nums">4</span></a><a href="/tags/3d" class="tag-hub-link"><span>#3D &amp; WebGL</span><span class="tag-hub-count tabular-nums">4</span></a><a href="/tags/physics" class="tag-hub-link"><span>#Physics</span><span class="tag-hub-count tabular-nums">7</span></a><a href="/tags/multiplayer" class="tag-hub-link"><span>#Multiplayer</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/one-button" class="tag-hub-link"><span>#One Button</span><span class="tag-hub-count tabular-nums">2</span></a><a href="/tags/strategy" class="tag-hub-link"><span>#Strategy &amp; Board</span><span class="tag-hub-count tabular-nums">6</span></a><a href="/tags/troll" class="tag-hub-link"><span>#Troll &amp; Deceptive</span><span class="tag-hub-count tabular-nums">3</span></a><a href="/tags/gravity" class="tag-hub-link"><span>#Gravity &amp; Runner</span><span class="tag-hub-count tabular-nums">5</span></a><a href="/tags/casual" class="tag-hub-link"><span>#Casual &amp; Creative</span><span class="tag-hub-count tabular-nums">11</span></a>
         </nav>
       </section>
 
@@ -257,8 +281,27 @@
         <div class="guides-home-grid">
           
       <article class="blog-card">
+        <a href="/games-to-play-with-friends" title="25+ Best Games to Play With Friends in 2026 (Online, Local, Free &amp; No Download)">
+          <img src="/Images/games-to-play-with-friends-hero.webp" alt="25+ Best Games to Play With Friends in 2026 (Online, Local, Free &amp; No Download)" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <div class="blog-card-content">
+          <div class="blog-card-meta">
+            <span class="blog-card-cat">FEATURED GUIDE</span>
+            <span aria-hidden="true">·</span>
+            <span>9 min read</span>
+          </div>
+          <h3 class="blog-card-title"><a href="/games-to-play-with-friends">25+ Best Games to Play With Friends in 2026 (Online, Local, Free &amp; No Download)</a></h3>
+          <p class="blog-card-excerpt">Looking for games to play with friends? Explore the best party, board, co-op, rage and quick browser games for any group, plus free picks you can start in seconds.</p>
+          <div class="blog-card-actions">
+            <a href="/games-to-play-with-friends" class="blog-read-link">Read Guide &rarr;</a>
+            <a href="/play.html?game=connect-four" class="blog-play-link">Play Game</a>
+          </div>
+        </div>
+      </article>
+    
+      <article class="blog-card">
         <a href="/article.html?id=best-browser-board-strategy-games" title="Best Free Browser Chess &amp; Strategy Games With Smart AI">
-          <img src="/Obsidian-Chess/cover.jpg" alt="Best Free Browser Chess &amp; Strategy Games With Smart AI" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="/Obsidian-Chess/cover.jpg" alt="Best Free Browser Chess &amp; Strategy Games With Smart AI" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
         </a>
         <div class="blog-card-content">
           <div class="blog-card-meta">
@@ -277,7 +320,7 @@
     
       <article class="blog-card">
         <a href="/article.html?id=best-2-player-local-browser-games" title="Best 2-Player Local Multiplayer Browser Games on One Screen">
-          <img src="/Connect-Four/cover.jpg" alt="Best 2-Player Local Multiplayer Browser Games on One Screen" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="/Connect-Four/cover.jpg" alt="Best 2-Player Local Multiplayer Browser Games on One Screen" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
         </a>
         <div class="blog-card-content">
           <div class="blog-card-meta">
@@ -290,25 +333,6 @@
           <div class="blog-card-actions">
             <a href="/article.html?id=best-2-player-local-browser-games" class="blog-read-link">Read Guide &rarr;</a>
             <a href="/play.html?game=connect-four" class="blog-play-link">Play Game</a>
-          </div>
-        </div>
-      </article>
-    
-      <article class="blog-card">
-        <a href="/article.html?id=obsidian-chess-guide" title="Obsidian Chess: Opening Principles &amp; Beating the Alpha-Beta AI">
-          <img src="/Obsidian-Chess/cover.jpg" alt="Obsidian Chess: Opening Principles &amp; Beating the Alpha-Beta AI" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
-        </a>
-        <div class="blog-card-content">
-          <div class="blog-card-meta">
-            <span class="blog-card-cat">STRATEGY GUIDE</span>
-            <span aria-hidden="true">·</span>
-            <span>7 min read</span>
-          </div>
-          <h3 class="blog-card-title"><a href="/article.html?id=obsidian-chess-guide">Obsidian Chess: Opening Principles &amp; Beating the Alpha-Beta AI</a></h3>
-          <p class="blog-card-excerpt">Control the center, develop pieces efficiently, and outcalculate the Alpha-Beta AI in Obsidian Chess.</p>
-          <div class="blog-card-actions">
-            <a href="/article.html?id=obsidian-chess-guide" class="blog-read-link">Read Guide &rarr;</a>
-            <a href="/play.html?game=obsidian-chess" class="blog-play-link">Play Game</a>
           </div>
         </div>
       </article>
@@ -344,7 +368,7 @@
     <div class="footer-inner">
       <div class="footer-brand-col">
         <a href="/index.html">
-          <img src="/logo.png" alt="Gravity Games" class="footer-logo-img">
+          <img src="/logo.png" alt="Gravity Games" class="footer-logo-img" width="480" height="125" loading="lazy">
         </a>
         <p class="footer-desc">
           Gravity Games (gravitygamez.fun) delivers free, instant HTML5 browser games built for mobile and desktop with zero downloads or logins.
@@ -379,7 +403,9 @@
         <h3 class="footer-col-title">Legal &amp; Privacy</h3>
         <ul class="footer-nav-list">
           <li><a href="/privacy.html" class="footer-nav-link">Privacy Policy</a></li>
+          <li><a href="/cookies.html" class="footer-nav-link">Cookie Policy</a></li>
           <li><a href="/terms.html" class="footer-nav-link">Terms of Service</a></li>
+          <li><button type="button" class="footer-nav-link footer-cookie-btn js-open-cookie-prefs">Cookie Preferences</button></li>
         </ul>
       </div>
     </div>
@@ -428,6 +454,7 @@
   <script src="/games-data.js"></script>
   <script src="/blog-data.js"></script>
   <script src="/app-core.js"></script>
+  <script src="/previews.js"></script>
   <script src="/genre.js"></script>
 </body>
 </html>

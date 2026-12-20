@@ -21,10 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
           <div class="game-card-slot">
             <a href="/play.html?game=${game.slug}" class="game-cover-card" data-slug="${game.slug}" title="Play ${game.title}">
-              <img src="/${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+              <img src="/${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
               <div class="cover-overlay">
                 <div class="cover-card-header">
-                  <img src="/${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+                  <img src="/${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
                   <span class="cover-card-title">${game.title}</span>
                 </div>
                 <div class="cover-card-meta">

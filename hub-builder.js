@@ -17,11 +17,13 @@ function loadBrowserRegistry(filePath) {
 
 const gamesRegistry = loadBrowserRegistry(path.join(__dirname, 'games-data.js'));
 const blogRegistry = loadBrowserRegistry(path.join(__dirname, 'blog-data.js'));
+const editorialRegistry = loadBrowserRegistry(path.join(__dirname, 'game-content.js'));
 
 export const GAMES_DATA = gamesRegistry.GAMES_DATA || [];
 export const GENRE_METADATA = gamesRegistry.GENRE_METADATA || [];
 export const TAG_METADATA = gamesRegistry.TAG_METADATA || [];
 export const BLOG_ARTICLES = blogRegistry.BLOG_ARTICLES || [];
+export const GAME_EDITORIAL_CONTENT = editorialRegistry.GAME_EDITORIAL_CONTENT || {};
 
 const playTemplate = fs.readFileSync(path.join(__dirname, 'play.html'), 'utf8');
 const articleTemplate = fs.readFileSync(path.join(__dirname, 'article.html'), 'utf8');
@@ -55,7 +57,7 @@ function renderSiteHeader({ activeNav = '' } = {}) {
   return `<header class="site-header">
     <div class="brand-group">
       <a href="/index.html" class="brand-link" title="Gravity Games Home">
-        <img src="/logo.png" alt="Gravity Games" class="brand-logo-img">
+        <img src="/logo.png" alt="Gravity Games" class="brand-logo-img" width="480" height="125">
       </a>
     </div>
 
@@ -101,7 +103,7 @@ function renderSiteFooter() {
     <div class="footer-inner">
       <div class="footer-brand-col">
         <a href="/index.html">
-          <img src="/logo.png" alt="Gravity Games" class="footer-logo-img">
+          <img src="/logo.png" alt="Gravity Games" class="footer-logo-img" width="480" height="125" loading="lazy">
         </a>
         <p class="footer-desc">
           Gravity Games (gravitygamez.fun) delivers free, instant HTML5 browser games built for mobile and desktop with zero downloads or logins.
@@ -192,10 +194,10 @@ function renderGameCards(gamesList) {
   return gamesList.map((game) => `
     <div class="game-card-slot">
       <a href="/play.html?game=${escapeHtml(game.slug)}" class="game-cover-card" data-slug="${escapeHtml(game.slug)}" title="Play ${escapeHtml(game.title)}">
-        <img src="/${encodeURI(game.paths.cover)}" alt="${escapeHtml(game.title)} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+        <img src="/${encodeURI(game.paths.cover)}" alt="${escapeHtml(game.title)} cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
         <div class="cover-overlay">
           <div class="cover-card-header">
-            <img src="/${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+            <img src="/${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
             <span class="cover-card-title">${escapeHtml(game.title)}</span>
           </div>
           <div class="cover-card-meta">
@@ -215,7 +217,7 @@ function renderGuidesGrid(relatedGuides) {
     return `
       <article class="blog-card">
         <a href="${url}" title="${escapeHtml(article.title)}">
-          <img src="/${encodeURI(article.banner || 'Images/GravityGamez.png')}" alt="${escapeHtml(article.title)}" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="/${encodeURI(article.banner || 'Images/GravityGamez.png')}" alt="${escapeHtml(article.title)}" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
         </a>
         <div class="blog-card-content">
           <div class="blog-card-meta">
@@ -279,6 +281,60 @@ function renderDocumentHead({ seoTitle, metaDescription, canonicalUrl, ogImageUr
 </head>`;
 }
 
+function getRelatedGamesForSlug(game, limit = 4) {
+  return [...GAMES_DATA]
+    .filter((g) => g.slug !== game.slug)
+    .sort((a, b) => {
+      const aMatches = (a.tags || []).filter((t) => (game.tags || []).includes(t)).length + (a.category === game.category ? 2 : 0);
+      const bMatches = (b.tags || []).filter((t) => (game.tags || []).includes(t)).length + (b.category === game.category ? 2 : 0);
+      return bMatches - aMatches;
+    })
+    .slice(0, limit);
+}
+
+function formatControlLabel(key) {
+  if (key === 'mobile') return 'Mobile Touch';
+  return key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+}
+
+function renderControlsTableHtml(controls = {}) {
+  const rows = Object.entries(controls)
+    .map(([key, val]) => `<tr><th scope="row">${escapeHtml(formatControlLabel(key))}</th><td>${escapeHtml(val)}</td></tr>`)
+    .join('');
+  return `<table class="controls-table"><thead><tr><th scope="col">Action / Device</th><th scope="col">Input</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderRelatedCardsRelative(gamesList) {
+  return gamesList.map((g) => `
+    <div class="game-card-slot">
+      <a href="play.html?game=${escapeHtml(g.slug)}" class="game-cover-card" data-slug="${escapeHtml(g.slug)}" title="Play ${escapeHtml(g.title)} Free Online">
+        <img src="${encodeURI(g.paths.cover)}" alt="Play ${escapeHtml(g.title)} - ${escapeHtml(g.category)} browser game" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <div class="cover-overlay">
+          <div class="cover-card-header">
+            <img src="${encodeURI(g.paths.icon)}" alt="${escapeHtml(g.title)} icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+            <span class="cover-card-title">${escapeHtml(g.title)}</span>
+          </div>
+          <div class="cover-card-meta">
+            <span class="cover-card-category">${escapeHtml(g.category)} · ${escapeHtml(g.plays)}</span>
+            <span class="cover-card-rating tabular-nums">★ ${escapeHtml(String(g.rating))}</span>
+          </div>
+        </div>
+      </a>
+      <button type="button" class="card-peek-btn" data-peek-slug="${escapeHtml(g.slug)}" title="Quick preview ${escapeHtml(g.title)}" aria-label="Quick preview ${escapeHtml(g.title)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
+  `).join('');
+}
+
+function getTagHref(label) {
+  const lower = String(label || '').toLowerCase().trim();
+  const tagMeta = TAG_METADATA.find((t) =>
+    t.slug === lower ||
+    t.name.toLowerCase() === lower ||
+    (t.matchTags || []).some((mt) => String(mt).toLowerCase() === lower)
+  );
+  return tagMeta ? `/tags/${encodeURIComponent(tagMeta.slug)}` : `/index.html?q=${encodeURIComponent(label)}`;
+}
+
 export function buildPlayHtml(gameSlug) {
   const cleanSlug = String(gameSlug || '').trim().toLowerCase();
   const game = cleanSlug
@@ -286,49 +342,87 @@ export function buildPlayHtml(gameSlug) {
     : GAMES_DATA[0];
   if (!game) return cleanSlug ? null : playTemplate;
 
+  const editorial = GAME_EDITORIAL_CONTENT[game.slug] || null;
+  const introText = (editorial && editorial.intro) ? editorial.intro : game.description;
+  const objectiveParas = (editorial && Array.isArray(editorial.objective)) ? editorial.objective : [];
+  const tipsList = (editorial && Array.isArray(editorial.tips)) ? editorial.tips : [];
+  const faqItems = (editorial && Array.isArray(editorial.faqs)) ? editorial.faqs : [];
+  const relatedGames = getRelatedGamesForSlug(game, 4);
+
   const pageTitle = `Play ${game.title} Free Online — Gravity Games`;
-  const pageDesc = `${game.tagline} ${game.description}`.slice(0, 160);
+  const pageDesc = `${game.tagline} ${introText}`.replace(/\s+/g, ' ').trim().slice(0, 158);
   const canonicalUrl = `${SITE_ORIGIN}/play.html?game=${encodeURIComponent(game.slug)}`;
   const coverRel = game.paths.cover || game.paths.banner || game.paths.icon;
   const coverUrl = `${SITE_ORIGIN}/${encodeURI(coverRel)}`;
+  const isMultiplayer = (game.tags || []).some((t) => ['Multiplayer', '2-Player', 'Split-Screen'].includes(t));
+
+  const graph = [
+    {
+      '@type': 'VideoGame',
+      name: game.title,
+      description: `${introText} ${objectiveParas.join(' ')}`.trim(),
+      genre: game.category,
+      url: canonicalUrl,
+      image: coverUrl,
+      applicationCategory: 'Game',
+      operatingSystem: 'Web Browser, iOS, Android, Windows, macOS',
+      playMode: isMultiplayer ? 'MultiPlayer' : 'SinglePlayer',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: String(game.rating || 4.8),
+        bestRating: '5',
+        worstRating: '1',
+        ratingCount: '1250',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: game.category, item: `${SITE_ORIGIN}/games/${encodeURIComponent(game.category.toLowerCase())}` },
+        { '@type': 'ListItem', position: 3, name: game.title, item: canonicalUrl },
+      ],
+    },
+  ];
+
+  if (faqItems.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    });
+  }
 
   const schema = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'VideoGame',
-        name: game.title,
-        description: game.description,
-        genre: game.category,
-        url: canonicalUrl,
-        image: coverUrl,
-        applicationCategory: 'Game',
-        operatingSystem: 'Web Browser',
-        playMode: 'SinglePlayer',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: String(game.rating || 4.8),
-          bestRating: '5',
-          worstRating: '1',
-          ratingCount: '1250',
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: game.category, item: `${SITE_ORIGIN}/games/${encodeURIComponent(game.category.toLowerCase())}` },
-          { '@type': 'ListItem', position: 3, name: game.title, item: canonicalUrl },
-        ],
-      },
-    ],
+    '@graph': graph,
   };
+
+  const controlsTableHtml = renderControlsTableHtml(game.controls || {});
+  const objectiveHtml = objectiveParas.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+  const tipsHtml = tipsList.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('');
+  const faqHtml = faqItems.map((faq) => `
+    <div class="game-faq-item">
+      <h3 class="game-faq-q">${escapeHtml(faq.q)}</h3>
+      <p class="game-faq-a">${escapeHtml(faq.a)}</p>
+    </div>
+  `).join('');
+  const tagsHtml = (game.tags || [])
+    .map((t) => `<a href="${escapeHtml(getTagHref(t))}">#${escapeHtml(t)}</a>`)
+    .join('<span aria-hidden="true">·</span>');
+  const metaLineHtml = `<strong>★ ${escapeHtml(String(game.rating))}</strong><span aria-hidden="true">·</span><a href="/games/${encodeURIComponent(game.category.toLowerCase())}" style="color:#C2B8FF; font-weight:600;">${escapeHtml(game.category)}</a><span aria-hidden="true">·</span><span class="tabular-nums">${escapeHtml(game.plays)} plays</span>`;
 
   let html = playTemplate;
   html = replaceMetaTag(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`);
@@ -341,9 +435,18 @@ export function buildPlayHtml(gameSlug) {
   html = replaceMetaTag(html, /<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${escapeHtml(pageTitle)}">`);
   html = replaceMetaTag(html, /<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapeHtml(pageDesc)}">`);
   html = replaceMetaTag(html, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${escapeHtml(coverUrl)}">`);
+  html = replaceMetaTag(html, /<img id="splashGameIcon"[^>]*>/, `<img id="splashGameIcon" src="${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="player-thumb-icon" width="64" height="64" style="width:64px; height:64px; border-radius:14px;">`);
+  html = replaceMetaTag(html, /<img id="gameThumbIcon"[^>]*>/, `<img id="gameThumbIcon" src="${encodeURI(game.paths.icon)}" alt="${escapeHtml(game.title)} icon" class="player-thumb-icon" width="48" height="48" referrerpolicy="no-referrer">`);
   html = replaceMetaTag(html, /<h1 class="player-game-title" id="gameDisplayTitle">[^<]*<\/h1>/, `<h1 class="player-game-title" id="gameDisplayTitle">${escapeHtml(game.title)}</h1>`);
   html = replaceMetaTag(html, /<span class="player-game-tagline" id="gameDisplayTagline">[^<]*<\/span>/, `<span class="player-game-tagline" id="gameDisplayTagline">${escapeHtml(game.tagline)}</span>`);
-  html = replaceMetaTag(html, /<p class="game-description-body" id="gameDescriptionText">[^<]*<\/p>/, `<p class="game-description-body" id="gameDescriptionText">${escapeHtml(game.description)}</p>`);
+  html = replaceMetaTag(html, /<div class="game-meta-line" id="gameMetaLine"><\/div>/, `<div class="game-meta-line" id="gameMetaLine">${metaLineHtml}</div>`);
+  html = replaceMetaTag(html, /<p class="game-description-body" id="gameDescriptionText">[^<]*<\/p>/, `<p class="game-description-body" id="gameDescriptionText">${escapeHtml(introText)}</p>`);
+  html = replaceMetaTag(html, /<div class="controls-table-wrap" id="gameControlsTableWrap"><\/div>/, `<div class="controls-table-wrap" id="gameControlsTableWrap">${controlsTableHtml}</div>`);
+  html = replaceMetaTag(html, /<div class="game-objective-body" id="gameObjectiveSection"><\/div>/, `<div class="game-objective-body" id="gameObjectiveSection">${objectiveHtml}</div>`);
+  html = replaceMetaTag(html, /<ul class="game-tips-list" id="gameTipsList"><\/ul>/, `<ul class="game-tips-list" id="gameTipsList">${tipsHtml}</ul>`);
+  html = replaceMetaTag(html, /<div class="game-faq-list" id="gameFaqList"><\/div>/, `<div class="game-faq-list" id="gameFaqList">${faqHtml}</div>`);
+  html = replaceMetaTag(html, /<div class="game-tags-line" id="gameTagsContainer"><\/div>/, `<div class="game-tags-line" id="gameTagsContainer">${tagsHtml}</div>`);
+  html = replaceMetaTag(html, /<div class="covers-grid" id="playerRelatedGrid"><\/div>/, `<div class="covers-grid" id="playerRelatedGrid">${renderRelatedCardsRelative(relatedGames)}</div>`);
 
   const schemaTag = `  <script id="dynamicGameSchema" type="application/ld+json">${safeJsonLd(schema)}</script>\n</head>`;
   html = html.replace('</head>', () => schemaTag);
@@ -415,7 +518,7 @@ export function buildArticleHtml(articleId) {
   html = replaceMetaTag(
     html,
     /<img id="articleBannerImg"[^>]*>/,
-    `<img id="articleBannerImg" src="${escapeHtml(bannerRel)}" alt="${escapeHtml(article.title)}" style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:var(--radius-md); margin-bottom:24px; border:var(--border-subtle);" referrerpolicy="no-referrer">`
+    `<img id="articleBannerImg" src="${escapeHtml(bannerRel)}" alt="${escapeHtml(article.title)}" width="880" height="495" style="width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:var(--radius-md); margin-bottom:24px; border:var(--border-subtle);" referrerpolicy="no-referrer">`
   );
   html = replaceMetaTag(html, /<div class="article-prose" id="articleBody"><\/div>/, `<div class="article-prose" id="articleBody">${article.body || ''}</div>`);
   html = replaceMetaTag(html, /<div id="articleFollowUp" class="article-prose"><\/div>/, `<div id="articleFollowUp" class="article-prose">${article.followUp || ''}</div>`);
@@ -814,7 +917,7 @@ export function buildTagsIndexHtml() {
     return `
       <article class="blog-card">
         <a href="/tags/${escapeHtml(tag.slug)}" title="#${escapeHtml(tag.name)} Games">
-          <img src="/${encodeURI(thumbRel)}" alt="${escapeHtml(tag.name)} browser games" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="/${encodeURI(thumbRel)}" alt="${escapeHtml(tag.name)} browser games" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
         </a>
         <div class="blog-card-content">
           <div class="blog-card-meta">
@@ -931,7 +1034,7 @@ export function buildGenresIndexHtml() {
     return `
       <article class="blog-card">
         <a href="/games/${escapeHtml(genre.slug)}" title="${escapeHtml(genre.name)} Games">
-          <img src="/${encodeURI(thumbRel)}" alt="${escapeHtml(genre.name)} browser games" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="/${encodeURI(thumbRel)}" alt="${escapeHtml(genre.name)} browser games" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
         </a>
         <div class="blog-card-content">
           <div class="blog-card-meta">

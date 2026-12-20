@@ -5,8 +5,8 @@
  */
 
 const ADSENSE_CONFIG = {
-  enabled: false, // Set to true once AdSense is approved
-  publisherId: "ca-pub-XXXXXXXXXXXXXXXX", // Replace with your AdSense Publisher ID
+  enabled: false, // Set to true once AdSense is approved and slot IDs below are replaced
+  publisherId: "ca-pub-4494412507230744", // Verified publisher ID matching ads.txt
   slots: {
     homeTopLeaderboard: "1111111111",
     homeInFeedBanner: "2222222222",

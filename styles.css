@@ -1741,10 +1741,126 @@ body.immersive-fullscreen .stage-exit-fs-btn {
 }
 
 .game-description-wrap.is-collapsed .game-description-body {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
+}
+
+.game-editorial-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.game-objective-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.controls-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+}
+
+.controls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.controls-table th,
+.controls-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+}
+
+.controls-table thead th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: rgba(14, 16, 22, 0.5);
+  font-weight: 700;
+}
+
+.controls-table tbody tr:last-child th,
+.controls-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.controls-table tbody th {
+  width: 160px;
+  color: var(--accent-action);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.controls-table tbody td {
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.game-tips-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.62;
+}
+
+.game-tips-list li::marker {
+  color: var(--accent-action);
+}
+
+.game-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-faq-item {
+  background: var(--bg-surface-elevated);
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.game-faq-q {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.game-faq-a {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .controls-table tbody th {
+    width: auto;
+    white-space: normal;
+  }
 }
 
 .btn-read-more {
@@ -1918,6 +2034,22 @@ body.immersive-fullscreen .stage-exit-fs-btn {
   position: relative;
   overflow: hidden;
   margin: 0 auto;
+  padding-top: 20px;
+}
+
+.ad-slot-container::before {
+  content: "Advertisement";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1;
+  pointer-events: none;
 }
 
 .ad-slot-container.ad-hidden {
@@ -1927,32 +2059,32 @@ body.immersive-fullscreen .stage-exit-fs-btn {
 .ad-leaderboard {
   width: 728px;
   max-width: 100%;
-  height: 90px;
+  min-height: 110px;
 }
 
 .ad-skyscraper {
   width: 160px;
-  height: 600px;
+  min-height: 620px;
 }
 
 .ad-rectangle {
   width: 300px;
-  height: 250px;
+  min-height: 270px;
 }
 
 .ad-in-feed {
   width: 100%;
-  height: 120px;
+  min-height: 140px;
   max-width: 1000px;
 }
 
 @media (max-width: 768px) {
   .ad-leaderboard {
     width: 320px;
-    height: 50px;
+    min-height: 70px;
   }
   .ad-in-feed {
-    height: 90px;
+    min-height: 110px;
   }
   .ad-skyscraper {
     display: none;

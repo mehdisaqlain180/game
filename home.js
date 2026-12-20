@@ -389,7 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function createPosterCardHTML(game) {
     return `
       <a href="play.html?game=${game.slug}" class="game-poster-card" data-slug="${game.slug}" title="Play ${game.title}">
-        <img src="${game.paths.banner}" alt="${game.title} poster" class="poster-art" loading="lazy" referrerpolicy="no-referrer">
+        <img src="${game.paths.banner}" alt="${game.title} poster" class="poster-art" width="240" height="320" loading="lazy" referrerpolicy="no-referrer">
         <div class="poster-overlay">
           <span class="poster-title">${game.title}</span>
           <div class="poster-meta tabular-nums">
@@ -409,10 +409,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return `
       <div class="game-card-slot">
         <a href="play.html?game=${game.slug}" class="game-cover-card" data-slug="${game.slug}" title="Play ${game.title}">
-          <img src="${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+          <img src="${game.paths.cover}" alt="${game.title} cover artwork" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
           <div class="cover-overlay">
             <div class="cover-card-header">
-              <img src="${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+              <img src="${game.paths.icon}" alt="${game.title} icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
               <span class="cover-card-title">${game.title}</span>
             </div>
             <div class="cover-card-meta">
@@ -429,7 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function createIconCardHTML(game) {
     return `
       <a href="play.html?game=${game.slug}" class="game-icon-card" data-slug="${game.slug}" title="Play ${game.title}">
-        <img src="${game.paths.icon}" alt="${game.title} icon" loading="lazy" referrerpolicy="no-referrer">
+        <img src="${game.paths.icon}" alt="${game.title} icon" width="96" height="96" loading="lazy" referrerpolicy="no-referrer">
         <span class="icon-card-title">${game.title}</span>
       </a>
     `;
@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
           <article class="blog-card">
             <a href="${url}" title="${article.title}">
-              <img src="${article.banner}" alt="${article.title}" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+              <img src="${article.banner}" alt="${article.title}" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
             </a>
             <div class="blog-card-content">
               <div class="blog-card-meta">

@@ -40,10 +40,21 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Gravity Games Guides, Top Lists & Walkthroughs",
-    "description": "43 dedicated strategy guides, top browser game roundups, difficulty tier lists, and high-score tips for HTML5 browser games.",
-    "url": "https://gravitygamez.fun/blog.html"
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Gravity Games Guides, Top Lists & Walkthroughs",
+        "description": "43 dedicated strategy guides, top browser game roundups, difficulty tier lists, and high-score tips for HTML5 browser games.",
+        "url": "https://gravitygamez.fun/blog.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gravitygamez.fun/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides & Blog", "item": "https://gravitygamez.fun/blog.html" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -53,7 +64,7 @@
   <header class="site-header">
     <div class="brand-group">
       <a href="index.html" class="brand-link" title="Gravity Games Home">
-        <img src="logo.png" alt="Gravity Games" class="brand-logo-img">
+        <img src="logo.png" alt="Gravity Games" class="brand-logo-img" width="480" height="125">
       </a>
     </div>
 
@@ -250,7 +261,7 @@
           return `
             <article class="blog-card">
               <a href="${articleUrl}" title="${article.title}">
-                <img src="${article.banner}" alt="${article.title}" class="blog-card-thumb" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${article.banner}" alt="${article.title}" class="blog-card-thumb" width="400" height="225" loading="lazy" referrerpolicy="no-referrer">
               </a>
               <div class="blog-card-content">
                 <div class="blog-card-meta">

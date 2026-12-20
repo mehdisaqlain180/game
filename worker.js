@@ -34,6 +34,7 @@ export default {
     }
 
     let assetRequest = request;
+    let isPreRenderedMiss = false;
     if (url.pathname === '/games-to-play-with-friends/' || url.pathname === '/games-to-play-with-friends') {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/games-to-play-with-friends.html';
@@ -50,9 +51,60 @@ export default {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/cookies.html';
       assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/play.html' || url.pathname === '/play' || url.pathname === '/play/') {
+      const slug = (url.searchParams.get('game') || '').trim().toLowerCase();
+      if (slug && /^[a-z0-9-]+$/.test(slug)) {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = `/play-pages/${slug}.html`;
+        assetUrl.search = '';
+        assetRequest = new Request(assetUrl.toString(), request);
+        isPreRenderedMiss = true;
+      } else if (slug) {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = '/404.html';
+        assetUrl.search = '';
+        assetRequest = new Request(assetUrl.toString(), request);
+        isPreRenderedMiss = true;
+      } else if (url.pathname !== '/play.html') {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = '/play.html';
+        assetRequest = new Request(assetUrl.toString(), request);
+      }
+    } else if (url.pathname === '/article.html' || url.pathname === '/article' || url.pathname === '/article/') {
+      const id = (url.searchParams.get('id') || '').trim().toLowerCase();
+      if (id && /^[a-z0-9-]+$/.test(id)) {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = `/article-pages/${id}.html`;
+        assetUrl.search = '';
+        assetRequest = new Request(assetUrl.toString(), request);
+        isPreRenderedMiss = true;
+      } else if (id) {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = '/404.html';
+        assetUrl.search = '';
+        assetRequest = new Request(assetUrl.toString(), request);
+        isPreRenderedMiss = true;
+      } else if (url.pathname !== '/article.html') {
+        const assetUrl = new URL(url.toString());
+        assetUrl.pathname = '/article.html';
+        assetRequest = new Request(assetUrl.toString(), request);
+      }
     }
 
-    const response = await env.ASSETS.fetch(assetRequest);
+    let response = await env.ASSETS.fetch(assetRequest);
+    if (isPreRenderedMiss && response.status === 404) {
+      const notFoundUrl = new URL(url.toString());
+      notFoundUrl.pathname = '/404.html';
+      notFoundUrl.search = '';
+      const notFoundRes = await env.ASSETS.fetch(new Request(notFoundUrl.toString(), request));
+      const nfHeaders = new Headers(notFoundRes.headers);
+      nfHeaders.set('Content-Type', 'text/html; charset=utf-8');
+      if (!isLocalHost) {
+        nfHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+      }
+      nfHeaders.set('X-Content-Type-Options', 'nosniff');
+      return new Response(notFoundRes.body, { status: 404, statusText: 'Not Found', headers: nfHeaders });
+    }
 
     // Preserve edge canonical / trailing-slash redirects untouched
     if (response.status >= 300 && response.status < 400) {

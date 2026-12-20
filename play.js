@@ -37,69 +37,80 @@ document.addEventListener("DOMContentLoaded", () => {
   const isDailyChallengeGame = Boolean(dailyChallenge && dailyChallenge.game && dailyChallenge.game.slug === currentGame.slug);
   let pendingPlayRewards = true;
 
-  // Dynamic SEO Metadata, OpenGraph, Canonical & Schema.org VideoGame JSON-LD
+  // Dynamic SEO Metadata, OpenGraph, Canonical & Schema.org VideoGame + FAQPage JSON-LD
   const origin = window.location.origin;
-  const canonicalUrl = `${origin}/play?game=${encodeURIComponent(currentGame.slug)}`;
+  const canonicalUrl = `${origin}/play.html?game=${encodeURIComponent(currentGame.slug)}`;
   const coverAbsUrl = `${origin}/${currentGame.paths.cover}`;
-  const pageTitle = `${currentGame.title} — Play Free Online | Gravity Games`;
+  const editorial = (window.GAME_EDITORIAL_CONTENT && window.GAME_EDITORIAL_CONTENT[currentGame.slug]) || null;
+  const introText = (editorial && editorial.intro) ? editorial.intro : currentGame.description;
+  const pageTitle = `Play ${currentGame.title} Free Online — Gravity Games`;
 
   document.title = pageTitle;
   const setMeta = (selector, attr, val) => {
     const el = document.querySelector(selector);
     if (el) el.setAttribute(attr, val);
   };
-  const shortMetaDesc = `${currentGame.tagline} ${currentGame.description}`.replace(/\s+/g, " ").trim().slice(0, 158);
+  const shortMetaDesc = `${currentGame.tagline} ${introText}`.replace(/\s+/g, " ").trim().slice(0, 158);
   setMeta('meta[name="description"]', "content", shortMetaDesc);
   setMeta('link[rel="canonical"]', "href", canonicalUrl);
   setMeta('meta[property="og:title"]', "content", pageTitle);
-  setMeta('meta[property="og:description"]', "content", currentGame.tagline);
+  setMeta('meta[property="og:description"]', "content", shortMetaDesc);
   setMeta('meta[property="og:url"]', "content", canonicalUrl);
   setMeta('meta[property="og:image"]', "content", coverAbsUrl);
   setMeta('meta[name="twitter:title"]', "content", pageTitle);
-  setMeta('meta[name="twitter:description"]', "content", currentGame.tagline);
+  setMeta('meta[name="twitter:description"]', "content", shortMetaDesc);
   setMeta('meta[name="twitter:image"]', "content", coverAbsUrl);
 
   const existingSchema = document.getElementById("dynamicGameSchema");
   if (!existingSchema) {
+    const graph = [
+      {
+        "@type": "VideoGame",
+        "name": currentGame.title,
+        "description": `${introText} ${editorial && editorial.objective ? editorial.objective.join(" ") : ""}`.trim(),
+        "genre": currentGame.category,
+        "image": coverAbsUrl,
+        "url": canonicalUrl,
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser, iOS, Android, Windows, macOS",
+        "playMode": (currentGame.tags || []).some(t => ["Multiplayer", "2-Player", "Split-Screen"].includes(t)) ? "MultiPlayer" : "SinglePlayer",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": String(currentGame.rating),
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "1250"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": `${origin}/` },
+          { "@type": "ListItem", "position": 2, "name": currentGame.category, "item": `${origin}/games/${encodeURIComponent(currentGame.category.toLowerCase())}` },
+          { "@type": "ListItem", "position": 3, "name": currentGame.title, "item": canonicalUrl }
+        ]
+      }
+    ];
+    if (editorial && Array.isArray(editorial.faqs) && editorial.faqs.length > 0) {
+      graph.push({
+        "@type": "FAQPage",
+        "mainEntity": editorial.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+        }))
+      });
+    }
     const schemaScript = document.createElement("script");
     schemaScript.id = "dynamicGameSchema";
     schemaScript.type = "application/ld+json";
-    schemaScript.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "VideoGame",
-          "name": currentGame.title,
-          "description": currentGame.description,
-          "genre": currentGame.category,
-          "image": coverAbsUrl,
-          "url": canonicalUrl,
-          "applicationCategory": "Game",
-          "operatingSystem": "Web Browser, iOS, Android, Windows, macOS",
-          "playMode": "SinglePlayer",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": String(currentGame.rating),
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "1250"
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Gravity Games", "item": `${origin}/` },
-            { "@type": "ListItem", "position": 2, "name": currentGame.category, "item": `${origin}/games/${encodeURIComponent(currentGame.category.toLowerCase())}` },
-            { "@type": "ListItem", "position": 3, "name": currentGame.title, "item": canonicalUrl }
-          ]
-        }
-      ]
-    });
+    schemaScript.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
     document.head.appendChild(schemaScript);
   }
 
@@ -115,7 +126,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const gameDisplayTitle = document.getElementById("gameDisplayTitle");
   const gameDisplayTagline = document.getElementById("gameDisplayTagline");
   const gameDescriptionText = document.getElementById("gameDescriptionText");
-  const gameControlsGrid = document.getElementById("gameControlsGrid");
+  const gameControlsTableWrap = document.getElementById("gameControlsTableWrap");
+  const gameObjectiveSection = document.getElementById("gameObjectiveSection");
+  const gameTipsList = document.getElementById("gameTipsList");
+  const gameFaqList = document.getElementById("gameFaqList");
   const gameMetaLine = document.getElementById("gameMetaLine");
   const gameGuideLink = document.getElementById("gameGuideLink");
   const gameTagsContainer = document.getElementById("gameTagsContainer");
@@ -164,25 +178,40 @@ document.addEventListener("DOMContentLoaded", () => {
   gameDisplayTagline.textContent = currentGame.tagline;
   gameThumbIcon.src = currentGame.paths.icon;
   gameThumbIcon.alt = `${currentGame.title} icon`;
-  gameDescriptionText.textContent = currentGame.description;
+  gameDescriptionText.textContent = introText;
 
-  const gameDescriptionWrap = document.getElementById("gameDescriptionWrap");
-  const btnReadMoreDesc = document.getElementById("btnReadMoreDesc");
-  const readMoreLabel = document.getElementById("readMoreLabel");
-  if (gameDescriptionWrap && btnReadMoreDesc) {
-    gameDescriptionWrap.classList.add("is-collapsed");
-    btnReadMoreDesc.setAttribute("aria-expanded", "false");
-    if (readMoreLabel) readMoreLabel.textContent = "Read More";
-    btnReadMoreDesc.classList.toggle("hidden", currentGame.description.length < 220);
+  if (gameObjectiveSection && editorial && Array.isArray(editorial.objective)) {
+    gameObjectiveSection.innerHTML = "";
+    editorial.objective.forEach((paragraph) => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      gameObjectiveSection.appendChild(p);
+    });
+  }
 
-    btnReadMoreDesc.addEventListener("click", () => {
-      if (window.ArcadeAudio) ArcadeAudio.playClick();
-      const willExpand = gameDescriptionWrap.classList.contains("is-collapsed");
-      gameDescriptionWrap.classList.toggle("is-collapsed", !willExpand);
-      btnReadMoreDesc.setAttribute("aria-expanded", String(willExpand));
-      if (readMoreLabel) {
-        readMoreLabel.textContent = willExpand ? "Show Less" : "Read More";
-      }
+  if (gameTipsList && editorial && Array.isArray(editorial.tips)) {
+    gameTipsList.innerHTML = "";
+    editorial.tips.forEach((tip) => {
+      const li = document.createElement("li");
+      li.textContent = tip;
+      gameTipsList.appendChild(li);
+    });
+  }
+
+  if (gameFaqList && editorial && Array.isArray(editorial.faqs)) {
+    gameFaqList.innerHTML = "";
+    editorial.faqs.forEach((faq) => {
+      const item = document.createElement("div");
+      item.className = "game-faq-item";
+      const q = document.createElement("h3");
+      q.className = "game-faq-q";
+      q.textContent = faq.q;
+      const a = document.createElement("p");
+      a.className = "game-faq-a";
+      a.textContent = faq.a;
+      item.appendChild(q);
+      item.appendChild(a);
+      gameFaqList.appendChild(item);
     });
   }
 
@@ -260,8 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Render Controls Grid (prioritize mobile touch controls first on touch/mobile screens)
-  const controls = currentGame.controls;
+  // Render Controls Table (prioritize mobile touch controls first on touch/mobile screens)
+  const controls = currentGame.controls || {};
   const isMobileViewport = window.innerWidth <= 768 || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const controlEntries = Object.entries(controls).sort(([a], [b]) => {
     if (!isMobileViewport) return 0;
@@ -269,17 +298,37 @@ document.addEventListener("DOMContentLoaded", () => {
     if (b === "mobile") return 1;
     return 0;
   });
-  let controlsHtml = "";
-  for (const [key, value] of controlEntries) {
-    const formattedKey = key === "mobile" ? "MOBILE TOUCH" : key.replace(/([A-Z])/g, " $1").toUpperCase();
-    controlsHtml += `
-      <div class="control-item-badge">
-        <span class="control-key-label">${formattedKey}</span>
-        <span class="control-key-desc">${value}</span>
-      </div>
-    `;
+  if (gameControlsTableWrap) {
+    const table = document.createElement("table");
+    table.className = "controls-table";
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    const th1 = document.createElement("th");
+    th1.scope = "col";
+    th1.textContent = "Action / Device";
+    const th2 = document.createElement("th");
+    th2.scope = "col";
+    th2.textContent = "Input";
+    headRow.appendChild(th1);
+    headRow.appendChild(th2);
+    thead.appendChild(headRow);
+    const tbody = document.createElement("tbody");
+    for (const [key, value] of controlEntries) {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = key === "mobile" ? "Mobile Touch" : key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(th);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    gameControlsTableWrap.innerHTML = "";
+    gameControlsTableWrap.appendChild(table);
   }
-  gameControlsGrid.innerHTML = controlsHtml;
 
   // Render Clean Unboxed Tags Line linking to curated /tags/:slug hubs
   if (gameTagsContainer) {
@@ -581,7 +630,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function createSidebarItem(g) {
       return `
         <a href="play.html?game=${g.slug}" class="sidebar-game-item" title="Play ${g.title}">
-          <img src="${g.paths.icon}" alt="${g.title}" class="sidebar-game-thumb" loading="lazy" referrerpolicy="no-referrer">
+          <img src="${g.paths.icon}" alt="${g.title}" class="sidebar-game-thumb" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
           <div class="sidebar-game-info">
             <span class="sidebar-game-name">${g.title}</span>
             <span class="sidebar-game-cat">${g.category} · ★ ${g.rating}</span>
@@ -593,12 +642,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (playerLeftList) playerLeftList.innerHTML = leftGames.map(createSidebarItem).join("");
     if (playerRightList) playerRightList.innerHTML = rightGames.map(createSidebarItem).join("");
 
-    const related = GamesRegistry.getRelated(currentGame.slug, 6);
+    const related = GamesRegistry.getRelated(currentGame.slug, 4);
 
     if (mobileQuickRail) {
       mobileQuickRail.innerHTML = related.map(g => `
         <a href="play.html?game=${g.slug}" class="mobile-quick-item" title="Play ${g.title}">
-          <img src="${g.paths.icon}" alt="${g.title}" loading="lazy" referrerpolicy="no-referrer">
+          <img src="${g.paths.icon}" alt="${g.title}" width="52" height="52" loading="lazy" referrerpolicy="no-referrer">
           <span>${g.title}</span>
         </a>
       `).join("");
@@ -607,11 +656,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (playerRelatedGrid) {
       playerRelatedGrid.innerHTML = related.map(g => `
         <div class="game-card-slot">
-          <a href="play.html?game=${g.slug}" class="game-cover-card" data-slug="${g.slug}" title="Play ${g.title}">
-            <img src="${g.paths.cover}" alt="${g.title} cover artwork" class="cover-art" loading="lazy" referrerpolicy="no-referrer">
+          <a href="play.html?game=${g.slug}" class="game-cover-card" data-slug="${g.slug}" title="Play ${g.title} Free Online">
+            <img src="${g.paths.cover}" alt="Play ${g.title} - ${g.category} browser game" class="cover-art" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
             <div class="cover-overlay">
               <div class="cover-card-header">
-                <img src="${g.paths.icon}" alt="${g.title} icon" class="cover-card-icon" loading="lazy" referrerpolicy="no-referrer">
+                <img src="${g.paths.icon}" alt="${g.title} icon" class="cover-card-icon" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
                 <span class="cover-card-title">${g.title}</span>
               </div>
               <div class="cover-card-meta">

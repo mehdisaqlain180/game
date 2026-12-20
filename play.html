@@ -12,13 +12,13 @@
   <title>Play Game — Gravity Games</title>
   <meta name="description" content="Play free instant HTML5 browser games on Gravity Games with fullscreen mode, mobile controls, and zero downloads.">
   <meta name="theme-color" content="#0E1016">
-  <link rel="canonical" href="https://gravitygamez.fun/play">
+  <link rel="canonical" href="https://gravitygamez.fun/play.html">
   <link rel="manifest" href="/manifest.webmanifest">
 
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gravity Games">
-  <meta property="og:url" content="https://gravitygamez.fun/play">
+  <meta property="og:url" content="https://gravitygamez.fun/play.html">
   <meta property="og:title" content="Play Free Online Games — Gravity Games">
   <meta property="og:description" content="Instant HTML5 browser gaming with zero downloads on mobile and desktop.">
   <meta property="og:image" content="https://gravitygamez.fun/Images/GravityGamez.png">
@@ -47,7 +47,7 @@
   <header class="site-header">
     <div class="brand-group">
       <a href="index.html" class="brand-link" title="Gravity Games Home">
-        <img src="logo.png" alt="Gravity Games" class="brand-logo-img">
+        <img src="logo.png" alt="Gravity Games" class="brand-logo-img" width="480" height="125">
       </a>
     </div>
 
@@ -106,7 +106,7 @@
           <div class="game-stage-container" id="gameStageContainer">
             <div class="game-splash-overlay" id="gameSplashOverlay">
               <div class="splash-launch-card">
-                <img id="splashGameIcon" src="favicon.png" alt="Loading game" class="player-thumb-icon" style="width:64px; height:64px; border-radius:14px;">
+                <img id="splashGameIcon" src="favicon.png" alt="Loading game" class="player-thumb-icon" width="64" height="64" style="width:64px; height:64px; border-radius:14px;">
                 <p class="splash-game-title" id="splashGameTitle">Loading Game...</p>
                 <div class="splash-controls-pills" id="splashControlHint"></div>
                 <div class="splash-progress-track">
@@ -130,7 +130,7 @@
           <!-- Player Control Bar -->
           <div class="player-control-bar">
             <div class="control-left-meta">
-              <img id="gameThumbIcon" src="favicon.png" alt="Game Icon" class="player-thumb-icon" referrerpolicy="no-referrer">
+              <img id="gameThumbIcon" src="favicon.png" alt="Game Icon" class="player-thumb-icon" width="48" height="48" referrerpolicy="no-referrer">
               <div class="player-info-text">
                 <h1 class="player-game-title" id="gameDisplayTitle">Game Title</h1>
                 <span class="player-game-tagline" id="gameDisplayTagline">Game Subtitle</span>
@@ -242,35 +242,41 @@
               </div>
             </div>
 
-            <div>
-              <h2 class="game-description-heading">About This Game</h2>
-              <div class="game-description-wrap is-collapsed" id="gameDescriptionWrap">
-                <p class="game-description-body" id="gameDescriptionText">Game description...</p>
-                <button type="button" class="btn-read-more" id="btnReadMoreDesc" aria-expanded="false" aria-controls="gameDescriptionText">
-                  <span id="readMoreLabel">Read More</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <section class="game-editorial-section" aria-label="Game overview">
+              <p class="game-description-body" id="gameDescriptionText">Game description...</p>
+            </section>
 
-            <div>
-              <h2 class="game-description-heading">How to Play &amp; Controls</h2>
-              <div class="controls-guide-grid" id="gameControlsGrid"></div>
-            </div>
+            <section class="game-editorial-section" aria-labelledby="controlsHeading">
+              <h2 class="game-description-heading" id="controlsHeading">How to Play &amp; Controls</h2>
+              <div class="controls-table-wrap" id="gameControlsTableWrap"></div>
+            </section>
+
+            <section class="game-editorial-section" aria-labelledby="objectiveHeading">
+              <h2 class="game-description-heading" id="objectiveHeading">Objective, Scoring &amp; Progression</h2>
+              <div class="game-objective-body" id="gameObjectiveSection"></div>
+            </section>
+
+            <section class="game-editorial-section" aria-labelledby="tipsHeading">
+              <h2 class="game-description-heading" id="tipsHeading">Pro Tips &amp; High-Score Strategies</h2>
+              <ul class="game-tips-list" id="gameTipsList"></ul>
+            </section>
+
+            <section class="game-editorial-section" aria-labelledby="faqHeading">
+              <h2 class="game-description-heading" id="faqHeading">Frequently Asked Questions</h2>
+              <div class="game-faq-list" id="gameFaqList"></div>
+            </section>
 
             <div class="game-tags-line" id="gameTagsContainer"></div>
           </article>
 
           <!-- Related Games Grid (16:9 cover.jpg) -->
-          <section style="margin-top: 8px;" aria-label="Similar and related games">
+          <section style="margin-top: 8px;" aria-label="Related games you might like">
             <div class="section-header">
               <div class="section-title-group">
                 <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
-                <h2 class="section-title">Similar &amp; Related Games</h2>
+                <h2 class="section-title">Related Games You Might Like</h2>
               </div>
             </div>
             <div class="covers-grid" id="playerRelatedGrid"></div>
@@ -298,7 +304,7 @@
     <div class="footer-inner">
       <div class="footer-brand-col">
         <a href="index.html">
-          <img src="logo.png" alt="Gravity Games" class="footer-logo-img">
+          <img src="logo.png" alt="Gravity Games" class="footer-logo-img" width="480" height="125" loading="lazy">
         </a>
         <p class="footer-desc">
           Gravity Games (gravitygamez.fun) delivers lightning-fast, high-framerate HTML5 gaming directly to your browser.
@@ -392,6 +398,7 @@
 
   <!-- Scripts -->
   <script src="games-data.js"></script>
+  <script src="game-content.js"></script>
   <script src="blog-data.js"></script>
   <script src="ads-config.js"></script>
   <script src="app-core.js"></script>
