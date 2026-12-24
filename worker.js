@@ -43,6 +43,10 @@ export default {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/fifa-world-cup-games.html';
       assetRequest = new Request(assetUrl.toString(), request);
+    } else if (url.pathname === '/how-long-is-a-football-game/' || url.pathname === '/how-long-is-a-football-game') {
+      const assetUrl = new URL(url.toString());
+      assetUrl.pathname = '/how-long-is-a-football-game.html';
+      assetRequest = new Request(assetUrl.toString(), request);
     } else if (url.pathname === '/best-free-steam-games-low-end-pc/' || url.pathname === '/best-free-steam-games-low-end-pc') {
       const assetUrl = new URL(url.toString());
       assetUrl.pathname = '/best-free-steam-games-low-end-pc.html';

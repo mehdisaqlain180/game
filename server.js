@@ -135,6 +135,11 @@ app.get(['/fifa-world-cup-games', '/fifa-world-cup-games/'], (req, res) => {
   res.sendFile(path.join(__dirname, 'fifa-world-cup-games.html'));
 });
 
+app.get(['/how-long-is-a-football-game', '/how-long-is-a-football-game/'], (req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(path.join(__dirname, 'how-long-is-a-football-game.html'));
+});
+
 app.get(['/best-free-steam-games-low-end-pc', '/best-free-steam-games-low-end-pc/'], (req, res) => {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.sendFile(path.join(__dirname, 'best-free-steam-games-low-end-pc.html'));

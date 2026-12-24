@@ -1,10 +1,56 @@
 /**
- * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (43 Articles)
- * 16 Curated SEO Listicles & Roundups + 27 Dedicated Game Strategy Guides
+ * Gravity Games - Editorial Blog, Listicles & Game Guides Registry (44 Articles)
+ * 17 Curated SEO Listicles & Roundups + 27 Dedicated Game Strategy Guides
  * gravitygamez.fun
  */
 
 const BLOG_ARTICLES = [
+  {
+    id: "how-long-is-a-football-game",
+    customUrl: "how-long-is-a-football-game",
+    gameSlug: "world-club-arcade-football",
+    title: "How Long Is a Football Game? Real Match Times for Every Format",
+    category: "SPORTS GUIDE",
+    group: "lists",
+    date: "December 24, 2026",
+    readTime: "10 min read",
+    banner: "Images/football-game-length-hero.webp",
+    excerpt: "Find out how long a football game really takes across soccer, NFL, college, high school, Canadian, Aussie rules, futsal, and quick 3-minute online matches.",
+    meta: "Find out how long a football game really takes across soccer, NFL, college, high school, Canadian, Aussie rules, futsal, and quick 3-minute online matches.",
+    body: `
+      <p>A football game takes anywhere from <strong>3 minutes to more than 3 hours</strong>, depending on what you mean by football. A professional soccer match lasts 90 minutes plus stoppage time, or about two hours from kickoff to the final whistle including halftime. An NFL game has 60 minutes on the clock but usually takes a little over three hours. A quick online football match can be over in just 3 minutes.</p>
+      <p>Short on time? Try a 3-minute online match in <a href="/play.html?game=world-club-arcade-football"><strong>World Club Arcade Football</strong></a> right in your browser.</p>
+      <h2>Quick Answer: Football Game Length at a Glance</h2>
+      <div class="comparison-table-wrap">
+        <table class="comparison-table tabular-nums">
+          <thead><tr><th>Format</th><th>Official playing time</th><th>Halftime</th><th>Typical real time</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Soccer (professional)</strong></td><td>2 &times; 45 minutes</td><td>15 minutes</td><td>About 2 hours</td></tr>
+            <tr><td><strong>NFL</strong></td><td>4 &times; 15 minutes</td><td>About 13 minutes</td><td>About 3 hours 10 minutes</td></tr>
+            <tr><td><strong>College football</strong></td><td>4 &times; 15 minutes</td><td>20 minutes</td><td>About 3 hours 20 to 30 minutes</td></tr>
+            <tr><td><strong>High school football</strong></td><td>4 &times; 12 minutes</td><td>Varies by state</td><td>About 2 to 2.5 hours</td></tr>
+            <tr><td><strong>Canadian football</strong></td><td>4 &times; 15 minutes</td><td>About 14 minutes</td><td>About 3 hours</td></tr>
+            <tr><td><strong>Australian rules</strong></td><td>4 &times; 20 minutes plus time on</td><td>20 minutes</td><td>About 2.5 hours</td></tr>
+            <tr><td><strong>Futsal</strong></td><td>2 &times; 20 minutes</td><td>Up to 15 minutes</td><td>About 1 to 1.5 hours</td></tr>
+            <tr class="highlight-row"><td><strong><a href="/play.html?game=world-club-arcade-football">Quick online match</a></strong></td><td>A few minutes</td><td>Little or none</td><td>About 3 minutes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>How Long Is a Soccer Game?</h2>
+      <p>In most of the world, “football” means soccer. A standard adult match is split into two halves of 45 minutes each, with a halftime interval of no more than 15 minutes. Because the clock runs continuously, the referee adds stoppage time for substitutions, injuries, celebrations, VAR checks, and time wasting—so plan on roughly 1 hour 50 minutes to 2 hours total (or close to 3 hours for knockout ties with extra time and penalties).</p>
+      <figure style="margin: 22px 0;">
+        <img src="Images/soccer-vs-nfl-match-time.webp" alt="Split comparison of a continuous-clock soccer match and a stop-clock American football game" width="1200" height="675" style="width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); border: var(--border-subtle); display: block;" loading="lazy" referrerpolicy="no-referrer">
+      </figure>
+      <h2>How Long Is an NFL or College Football Game?</h2>
+      <p>Both NFL and college football play four 15-minute quarters (60 minutes of game clock), yet frequent clock stoppages, timeouts, penalties, replays, and TV commercial breaks stretch NFL broadcasts to about 3 hours and 10 minutes and college games to roughly 3 hours and 20–30 minutes.</p>
+      <h2>Online Football: A Full Match in Just 3 Minutes</h2>
+      <figure style="margin: 22px 0;">
+        <img src="Images/quick-3-minute-online-football.webp" alt="Playing a quick 3-minute 5v5 online football match on a smartphone beside coffee" width="1200" height="675" style="width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); border: var(--border-subtle); display: block;" loading="lazy" referrerpolicy="no-referrer">
+      </figure>
+      <p>A 3-minute match in <a href="/play.html?game=world-club-arcade-football"><strong>World Club Arcade Football</strong></a> delivers kickoff, crisp passing, charged corner strikes, and dramatic finishes with zero downloads. Read the full comparison on <a href="/how-long-is-a-football-game">How Long Is a Football Game?</a> or explore <a href="/fifa-world-cup-games">FIFA World Cup games</a>.</p>
+    `,
+    followUp: `<p>Ready to kick off? Jump straight into <a href="/play.html?game=world-club-arcade-football">World Club Arcade Football</a> with 10 clubs and selectable 45s, 60s, or 90s halves.</p>`
+  },
   {
     id: "games-to-play-with-friends",
     customUrl: "games-to-play-with-friends",
