@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
           "ratingValue": String(currentGame.rating),
           "bestRating": "5",
           "worstRating": "1",
-          "ratingCount": "1250"
+          "ratingCount": String(currentGame.ratingCount || 1250)
         }
       },
       {
@@ -222,6 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
     gameMetaLine.innerHTML = `
       <strong>★ ${currentGame.rating}</strong>
+      <span class="tabular-nums" style="color:var(--text-secondary);">(${Number(currentGame.ratingCount || 1250).toLocaleString("en-US")} reviews)</span>
       <span aria-hidden="true">·</span>
       <a href="/games/${genreSlug}" style="color:#C2B8FF; font-weight:600;">${currentGame.category}</a>
       <span aria-hidden="true">·</span>

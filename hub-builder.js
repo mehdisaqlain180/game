@@ -378,7 +378,7 @@ export function buildPlayHtml(gameSlug) {
         ratingValue: String(game.rating || 4.8),
         bestRating: '5',
         worstRating: '1',
-        ratingCount: '1250',
+        ratingCount: String(game.ratingCount || 1250),
       },
     },
     {
@@ -422,7 +422,7 @@ export function buildPlayHtml(gameSlug) {
   const tagsHtml = (game.tags || [])
     .map((t) => `<a href="${escapeHtml(getTagHref(t))}">#${escapeHtml(t)}</a>`)
     .join('<span aria-hidden="true">·</span>');
-  const metaLineHtml = `<strong>★ ${escapeHtml(String(game.rating))}</strong><span aria-hidden="true">·</span><a href="/games/${encodeURIComponent(game.category.toLowerCase())}" style="color:#C2B8FF; font-weight:600;">${escapeHtml(game.category)}</a><span aria-hidden="true">·</span><span class="tabular-nums">${escapeHtml(game.plays)} plays</span>`;
+  const metaLineHtml = `<strong>★ ${escapeHtml(String(game.rating))}</strong> <span class="tabular-nums" style="color:var(--text-secondary);">(${Number(game.ratingCount || 1250).toLocaleString('en-US')} reviews)</span><span aria-hidden="true">·</span><a href="/games/${encodeURIComponent(game.category.toLowerCase())}" style="color:#C2B8FF; font-weight:600;">${escapeHtml(game.category)}</a><span aria-hidden="true">·</span><span class="tabular-nums">${escapeHtml(game.plays)} plays</span>`;
 
   let html = playTemplate;
   html = replaceMetaTag(html, /<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(pageTitle)}</title>`);
